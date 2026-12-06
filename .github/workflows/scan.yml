@@ -1,17 +1,26 @@
-name: Meme Radar scan
+name: Meme Radar — TikTok short-form scan
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "collector.py"
+      - "index.html"
+      - "requirements.txt"
+      - ".github/workflows/scan.yml"
   schedule:
-    - cron: "*/15 * * * *"
+    # TikTok Creative Center's public ranking is weekly, so daily collection
+    # is enough to retain snapshots without hammering the endpoint.
+    - cron: "23 0 * * *"
 permissions:
   contents: write
 concurrency:
-  group: meme-radar-scan
+  group: meme-radar-tiktok-scan
   cancel-in-progress: false
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,10 +28,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python collector.py
-      - name: Save latest scan and history
+      - name: Save TikTok data and history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/history.json
-          git diff --cached --quiet || git commit -m "Update meme radar evidence and history"
+          git add data/latest.json data/tiktok_history.json
+          git diff --cached --quiet || git commit -m "Update TikTok short-form signals"
           git push
