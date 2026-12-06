@@ -77,23 +77,32 @@ def host_links(element):
     return results
 
 
-def smallest_card_context(heading):
-    # Walk outward until the heading's own list item/card contains a credited
-    # short-form source link. Stop before reaching page-wide navigation/footer.
-    node = heading
-    best = None
-    for _ in range(7):
-        node = node.parent
-        if not getattr(node, "find_all", None):
+def following_card_segment(heading):
+    # Collect only the text and source links between this meme heading and
+    # the next meme heading. This prevents links from other cards leaking in.
+    parts = [heading.get_text(" ", strip=True)]
+    links = []
+    seen = set()
+    for node in heading.find_all_next(True):
+        if node is heading:
+            continue
+        if node.name in {"h2", "h3", "h4"}:
             break
-        links = host_links(node)
-        if links:
+        if node.name in {"p", "span", "div", "li"}:
             text = node.get_text(" ", strip=True)
-            if len(text) < 3000:
-                best = (node, links, text)
-                # First match is the smallest ancestor containing source evidence.
-                break
-    return best
+            if text and len(text) < 900:
+                parts.append(text)
+        if node.name == "a" and node.get("href"):
+            target = normalize_url(node.get("href"))
+            platform = platform_for_url(target)
+            if platform and target not in seen:
+                links.append({
+                    "platform": platform,
+                    "url": target,
+                    "label": node.get_text(" ", strip=True)[:100],
+                })
+                seen.add(target)
+    return " ".join(parts), links
 
 
 def parse_rank(text, fallback):
@@ -106,6 +115,7 @@ def parse_rank(text, fallback):
 def extract_ranked_page(soup, period):
     results = []
     seen = set()
+    sequence = 0
     for heading in soup.find_all(["h2", "h3", "h4"]):
         meme_anchor = None
         for anchor in heading.find_all("a", href=True):
@@ -115,13 +125,13 @@ def extract_ranked_page(soup, period):
                 break
         if not meme_anchor:
             continue
+        sequence += 1
         explainer_url = normalize_url(meme_anchor["href"])
         if explainer_url in seen:
             continue
-        context = smallest_card_context(heading)
-        if not context:
+        card_text, links = following_card_segment(heading)
+        if not links:
             continue
-        _, links, card_text = context
         primary_match = re.search(
             r"via\s+(@?[A-Za-z0-9_.-]+)\s+on\s+(TikTok|Instagram|YouTube)",
             card_text, re.I
@@ -144,14 +154,11 @@ def extract_ranked_page(soup, period):
         if not title or not primary_url:
             continue
         image = ""
-        img = context[0].find("img")
-        if img:
-            image = normalize_url(img.get("src") or img.get("data-src") or "")
         results.append({
             "slug": explainer_url.rstrip("/").split("/")[-1],
             "title": title[:260],
             "period": period,
-            "rank": parse_rank(card_text, len(results) + 1),
+            "rank": parse_rank(card_text, sequence),
             "platform": primary_platform,
             "creator": creator,
             "original_url": primary_url,
@@ -225,7 +232,7 @@ def extract_details(session, meme):
         first_seen = re.search(r"First seen on MemeStand\s*([^.;]+)", page_text, re.I)
         if first_seen:
             meme["first_seen"] = first_seen.group(1).strip()[:80]
-        score = re.search(r"Latest momentum score on file:\s*([\d.]+)", page_text, re.I)
+        score = re.search(r"Latest momentum score on file:\s*(\d+(?:\.\d+)?)(?![\d.])", page_text, re.I)
         if score:
             meme["momentum_score"] = float(score.group(1))
         extra_links = host_links(soup)
