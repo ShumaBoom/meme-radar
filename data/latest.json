@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T16:26:58.019946+00:00",
+  "updated_at": "2026-12-06T16:35:55.603215+00:00",
   "sources": [
     {
       "name": "Google Trends",
@@ -31,38 +31,6 @@
   ],
   "memes": [
     {
-      "name": "Spurs Arsenal",
-      "summary": "Public-source mentions grouped by shared keywords",
-      "popularity": 58,
-      "potential": 92,
-      "source_count": 4,
-      "confidence": "Medium",
-      "sources": [
-        "Google Trends AU",
-        "Google Trends CA",
-        "Google Trends JP",
-        "Google Trends US"
-      ],
-      "links": [
-        {
-          "source": "Google Trends US",
-          "url": "https://trends.google.com/trending/rss?geo=US"
-        },
-        {
-          "source": "Google Trends CA",
-          "url": "https://trends.google.com/trending/rss?geo=CA"
-        },
-        {
-          "source": "Google Trends AU",
-          "url": "https://trends.google.com/trending/rss?geo=AU"
-        },
-        {
-          "source": "Google Trends JP",
-          "url": "https://trends.google.com/trending/rss?geo=JP"
-        }
-      ]
-    },
-    {
       "name": "Trabzonspor Orum",
       "summary": "Public-source mentions grouped by shared keywords",
       "popularity": 47,
@@ -90,6 +58,33 @@
       ]
     },
     {
+      "name": "Spurs Arsenal",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 47,
+      "potential": 87,
+      "source_count": 3,
+      "confidence": "Low",
+      "sources": [
+        "Google Trends AU",
+        "Google Trends JP",
+        "Google Trends NZ"
+      ],
+      "links": [
+        {
+          "source": "Google Trends AU",
+          "url": "https://trends.google.com/trending/rss?geo=AU"
+        },
+        {
+          "source": "Google Trends NZ",
+          "url": "https://trends.google.com/trending/rss?geo=NZ"
+        },
+        {
+          "source": "Google Trends JP",
+          "url": "https://trends.google.com/trending/rss?geo=JP"
+        }
+      ]
+    },
+    {
       "name": "Silentsunday",
       "summary": "Public-source mentions grouped by shared keywords",
       "popularity": 51,
@@ -106,11 +101,11 @@
         },
         {
           "source": "Mastodon",
-          "url": "https://mastodon.social/@chumblyface/117739818090325913"
+          "url": "https://mastodon.social/@NellytheWillow/117740111139648782"
         },
         {
           "source": "Mastodon",
-          "url": "https://mastodon.social/@NellytheWillow/117740111139648782"
+          "url": "https://mastodon.social/@chumblyface/117739818090325913"
         },
         {
           "source": "Mastodon",
@@ -335,6 +330,27 @@
       ]
     },
     {
+      "name": "Otd 1928 Banana",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@gutenberg_org/117740001909907559"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@gutenberg_org/117740001909907559"
+        }
+      ]
+    },
+    {
       "name": "Fuuuuuuuuuuuuuuuuuck Chuck Schumer",
       "summary": "Public-source mentions grouped by shared keywords",
       "popularity": 25,
@@ -373,27 +389,6 @@
         {
           "source": "Mastodon",
           "url": "https://mastodon.social/@meganmariehart/117739544320065388"
-        }
-      ]
-    },
-    {
-      "name": "Otd 1928 Banana",
-      "summary": "Public-source mentions grouped by shared keywords",
-      "popularity": 25,
-      "potential": 52,
-      "source_count": 1,
-      "confidence": "Low",
-      "sources": [
-        "Mastodon"
-      ],
-      "links": [
-        {
-          "source": "Mastodon",
-          "url": "https://mastodon.social/@gutenberg_org/117740001909907559"
-        },
-        {
-          "source": "Mastodon",
-          "url": "https://mastodon.social/@gutenberg_org/117740001909907559"
         }
       ]
     },
@@ -440,6 +435,48 @@
       ]
     },
     {
+      "name": "Imagine All Money",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://infosec.exchange/@Em0nM4stodon/117740202041799272"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://infosec.exchange/@Em0nM4stodon/117740202041799272"
+        }
+      ]
+    },
+    {
+      "name": "Promised Full Guide",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://infosec.exchange/@mttaggart/117740028133682476"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://infosec.exchange/@mttaggart/117740028133682476"
+        }
+      ]
+    },
+    {
       "name": "December 1937 Dutch",
       "summary": "Public-source mentions grouped by shared keywords",
       "popularity": 25,
@@ -482,27 +519,6 @@
       ]
     },
     {
-      "name": "Saw-Whet Owl Gets",
-      "summary": "Public-source mentions grouped by shared keywords",
-      "popularity": 25,
-      "potential": 52,
-      "source_count": 1,
-      "confidence": "Low",
-      "sources": [
-        "Mastodon"
-      ],
-      "links": [
-        {
-          "source": "Mastodon",
-          "url": "https://mas.to/@owlsintowels/117739220307267767"
-        },
-        {
-          "source": "Mastodon",
-          "url": "https://mas.to/@owlsintowels/117739220307267767"
-        }
-      ]
-    },
-    {
       "name": "Happy Independence Day",
       "summary": "Public-source mentions grouped by shared keywords",
       "popularity": 25,
@@ -520,27 +536,6 @@
         {
           "source": "Mastodon",
           "url": "https://mementomori.social/@rolle/117739603663688203"
-        }
-      ]
-    },
-    {
-      "name": "Promised Full Guide",
-      "summary": "Public-source mentions grouped by shared keywords",
-      "popularity": 25,
-      "potential": 52,
-      "source_count": 1,
-      "confidence": "Low",
-      "sources": [
-        "Mastodon"
-      ],
-      "links": [
-        {
-          "source": "Mastodon",
-          "url": "https://infosec.exchange/@mttaggart/117740028133682476"
-        },
-        {
-          "source": "Mastodon",
-          "url": "https://infosec.exchange/@mttaggart/117740028133682476"
         }
       ]
     },
