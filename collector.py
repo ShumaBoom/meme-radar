@@ -107,6 +107,9 @@ def reddit_collect(posts):
                     if item.get("s"):
                         media.append(item["s"].get("u", ""))
                 video = p.get("media", {}).get("reddit_video", {})
+                target = p.get("url_overridden_by_dest", "")
+                if not media and re.search(r"\.(?:png|jpe?g|webp)(?:\?|$)", target, re.I):
+                    media.append(target)
                 media_type = "video" if video else ("image" if media else "link")
                 post_url = "https://www.reddit.com" + p.get("permalink", "")
                 add_post(posts, post_id="reddit:" + str(p.get("id", "")), platform="Reddit",
@@ -275,9 +278,20 @@ def main():
         before = len(posts)
         try:
             detail = fn(posts)
-            sources.append({"name": name, "status": "ok", "items": len(posts)-before, "detail": detail})
+            source_status = "partial" if detail.get("partial_errors") else "ok"
+            sources.append({"name": name, "status": source_status, "items": len(posts)-before, "detail": detail})
         except Exception as exc:
             sources.append({"name": name, "status": "unavailable", "items": len(posts)-before, "error": str(exc)[:220]})
+    # Keep visual media posts or captions matching an explicit meme format.
+    # This filters out generic text-only chatter such as ordinary status updates.
+    posts = [post for post in posts if post.get("media") or detect_format(post)[0]]
+    for source in sources:
+        if source["name"].startswith("Reddit"):
+            source["items"] = sum(1 for post in posts if post["platform"] == "Reddit")
+        elif source["name"].startswith("Bluesky"):
+            source["items"] = sum(1 for post in posts if post["platform"] == "Bluesky")
+        elif source["name"].startswith("Mastodon"):
+            source["items"] = sum(1 for post in posts if post["platform"] == "Mastodon")
     sources.extend(MANUAL_SOURCES)
 
     # A candidate post must come from a meme-focused community, meme search, or meme-tagged feed.
