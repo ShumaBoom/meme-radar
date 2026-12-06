@@ -1,4 +1,4 @@
-name: Meme Radar — public short-form scans
+name: Meme Radar — public short-form scan test
 on:
   workflow_dispatch:
   push:
@@ -8,8 +8,6 @@ on:
       - "index.html"
       - "requirements.txt"
       - ".github/workflows/scan.yml"
-  schedule:
-    - cron: "*/30 * * * *"
 permissions:
   contents: write
 concurrency:
