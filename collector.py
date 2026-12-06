@@ -9,7 +9,7 @@ def get(url):
  r=S.get(url,timeout=T);r.raise_for_status();return r.text
 def js(url):
  r=S.get(url,timeout=T);r.raise_for_status();return r.json()
-def clean(x):return re.sub(r"\\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",str(x or "")))).strip()
+def clean(x):return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",str(x or "")))).strip()
 def add(a,title,src,url="",weight=1):
  title=clean(title)
  if len(title)>2:a.append({"title":title[:200],"source":src,"url":url,"weight":weight,"ts":time.time()})
