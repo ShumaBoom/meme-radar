@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "updated_at": "2026-12-06T17:11:29.037009+00:00",
+  "updated_at": "2026-12-06T17:13:11.613453+00:00",
   "sources": [
     {
       "name": "TikTok public topic pages",
@@ -68,7 +68,7 @@
   "videos": [],
   "clusters": [],
   "record_count": 0,
-  "history_snapshots": 1,
+  "history_snapshots": 2,
   "platform_status": {
     "TikTok public topic pages": "unavailable",
     "Instagram public Reels feed": "unavailable"
