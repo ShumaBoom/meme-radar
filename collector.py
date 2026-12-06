@@ -6,7 +6,6 @@ import time
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote
 
 import requests
 
@@ -31,7 +30,6 @@ MEME_TAGS = {
     "brainrot", "memetemplate", "memetemplates", "reactionimage", "reactionmeme",
     "funny", "comedy", "parody",
 }
-STOP = set("a an the and or but if then so of in on at to for from by with about into over after before is are was were be been being it its this that these those i me my mine you your yours we our they them their he she his her who what when where why how as not no yes do did does have has had can could would should will just than too very really more most less much some any all each other another there here because while up down out get got getting make made look looks looking one two thing things someone something everyone anybody nobody guy girl guys girls people person today tomorrow yesterday".split())
 PATTERNS = [
     ("Me when…", re.compile(r"\bme\s+when\b", re.I)),
     ("POV format", re.compile(r"\bpov\b", re.I)),
@@ -212,19 +210,18 @@ def load_history():
 
 def build_results(posts, history, scanned_at):
     formats = defaultdict(list)
-    single_posts = []
     for post in posts:
         key, label = detect_format(post)
         if key:
             post["format_label"] = label
             formats[key].append(post)
-        else:
-            single_posts.append(post)
 
     previous_snapshots = history.get("snapshots", [])
     current = {}
     trends = []
     for key, group in formats.items():
+        if len(group) < 2:
+            continue
         platforms = sorted({p["platform"] for p in group})
         engagement = sum(p["likes"] + p["shares"] * 2 + p["replies"] for p in group)
         media_count = sum(bool(p["media"]) for p in group)
@@ -235,14 +232,14 @@ def build_results(posts, history, scanned_at):
         recent = [s for s in previous_snapshots[-5:] if s.get("at")]
         velocity = None
         delta = None
-        if len(recent) >= 4:
+        if len(recent) >= 3:
             old = recent[0].get("concepts", {}).get(key, {}).get("activity", 0)
             new = activity
             if old > 0:
                 growth = (new - old) / old
                 delta = round(growth * 100)
                 velocity = round(max(0, min(100, 50 + 25 * math.log2(1 + max(-0.95, growth))))) if growth > 0 else 0
-        confidence = "Medium" if len(group) >= 5 and len(platforms) >= 2 else ("Low" if len(group) < 5 else "Medium")
+        confidence = "High" if len(group) >= 10 and len(platforms) >= 2 else ("Medium" if len(group) >= 5 and len(platforms) >= 2 else "Low")
         sample = sorted(group, key=lambda p: p["likes"] + 2*p["shares"] + p["replies"], reverse=True)[:4]
         trends.append({
             "id": key, "name": group[0].get("format_label", "Meme format"),
