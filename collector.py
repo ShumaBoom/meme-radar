@@ -42,7 +42,7 @@ def collect():
 def rank(records):
  groups=defaultdict(list);stop=set("the and for with this that from have your what when where how are was were you our their they them about into over after before just like meme memes video videos post posts trend trending".split())
  for x in records:
-  w=re.findall(r"[a-z0-9][a-z0-9'_-]{2,}",re.sub(r"https?://\S+," ",x["title"].lower()));w=[z for z in w if z not in stop]
+  w=re.findall(r"[a-z0-9][a-z0-9\x27_-]{2,}",re.sub(r"https?://\S+"," ",x["title"].lower()));w=[z for z in w if z not in stop]
   if w:groups[" ".join(w[:3])].append(x)
  out=[]
  for phrase,items in groups.items():
