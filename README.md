@@ -1,27 +1,22 @@
 # Meme Radar
 
-Meme Radar is a short-form meme discovery prototype. It now tries to read public TikTok topic pages and Instagram's logged-out Reels page directly, without user accounts or API keys.
+Meme Radar's intended goal is to find short-form meme formats early, using actual TikTok and Instagram posts rather than generic news or trend keywords.
 
-## Current collection approach
+## Current status: public access is blocked from the cloud scanner
 
-- **TikTok:** public topic pages seeded with meme-related phrases (meme, brainrot, reaction meme, and other current meme topics). The collector reads publicly embedded video data where the page exposes it.
-- **Instagram:** attempts to parse the logged-out public Reels page. Instagram may return a login wall or block automated collection; the dashboard reports that rather than pretending the platform is covered.
-- Posts with clear paid/sponsored/partner disclosures are filtered.
-- Repeated sounds and hashtags are grouped only across multiple posts and creators. View growth is compared between scans where the public page exposes stable counters.
-- There are no Reddit, Bluesky, Mastodon, Google Trends, Hacker News, or YouTube sources in this build.
+The latest GitHub Actions test tried nine public TikTok topic pages and Instagram's logged-out Reels page:
+- TikTok returned verification/empty pages for all nine topic URLs from the GitHub-hosted runner.
+- Instagram returned its logged-out login wall.
+- The scan produced zero posts, and the dashboard reports both sources as unavailable.
 
-## Important limitations
+The collector does not bypass verification or login barriers, and does not invent videos or trend scores. The old Creative Center experiment was removed because its sample was dominated by brand partnerships and advertising rather than memes.
 
-- Topic pages are not TikTok's personalized For You feed or signed-in search. The initial topic list is a seed, not a complete discovery universe.
-- TikTok and Instagram can change page structure, block datacenter requests, or return login/verification pages. The collector does not bypass those barriers.
-- Some video information may not be present in the page HTML. No caption, sound, view count, or cover is invented when missing.
-- Paid-post detection uses public disclosure text and flags; disclosure can be missing or inconsistent.
-- This prototype does not yet perform full AI visual/audio understanding of every clip. Repeated sounds, tags, captions, creators, and observed view growth are clues for human review, not proof that a clip is a meme.
-- The scheduled workflow runs every 30 minutes. GitHub Actions can delay scheduled runs.
+## Why automatic collection is paused
 
-## Publish
+This project is constrained to no user API keys, no account login, and no paid data provider. Under those constraints, the GitHub-hosted scanner currently has no reliable TikTok or Instagram feed to read. The automatic schedule is paused so it does not repeatedly make requests that return no usable data. The workflow can still be run manually for a later access test.
 
-GitHub Pages serves the dashboard at https://shumaboom.github.io/meme-radar/
+## What would be needed to make it a functioning radar
 
-The GitHub Actions workflow collects data automatically. No user API key, login, or local server is required. If a platform blocks the public request, its status appears as unavailable.
+A stable feed would need an authorized data connection, a third-party public-data provider, or an execution environment with permitted access to the platforms. Without one of those, the website cannot honestly claim to monitor TikTok or Instagram.
 
+Dashboard: https://shumaboom.github.io/meme-radar/
