@@ -1,4 +1,3 @@
-import html
 import json
 import math
 import re
@@ -7,313 +6,358 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-import requests
+from curl_cffi import requests
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data"
-LATEST = DATA / "latest.json"
-HISTORY = DATA / "history.json"
-SESSION = requests.Session()
-SESSION.headers.update({
-    "User-Agent": "MemeRadar/2.0 (public trend research; contact: project repository)",
-    "Accept": "application/json, application/rss+xml, application/xml, text/xml, */*",
-})
-TIMEOUT = 20
-MAX_HISTORY = 120
+DATA_DIR = ROOT / "data"
+LATEST_FILE = DATA_DIR / "latest.json"
+HISTORY_FILE = DATA_DIR / "tiktok_history.json"
 
-MEME_SUBREDDITS = [
-    "memes", "dankmemes", "MemeTemplatesOfficial", "wholesomememes",
-    "ComedyCemetery", "shitposting", "okbuddyretard", "brainrot",
-]
-MEME_TAGS = {
-    "meme", "memes", "dankmeme", "dankmemes", "shitpost", "shitposting",
-    "brainrot", "memetemplate", "memetemplates", "reactionimage", "reactionmeme",
-    "funny", "comedy", "parody",
+BASE = "https://ads.us.tiktok.com/CreativeOne/Report"
+HEADERS = {
+    "Origin": "https://ads.tiktok.com",
+    "Referer": "https://ads.tiktok.com/",
+    "agw-js-conv": "str",
+    "Accept": "application/json, text/plain, */*",
 }
-PATTERNS = [
-    ("Me when…", re.compile(r"\bme\s+when\b", re.I)),
-    ("POV format", re.compile(r"\bpov\b", re.I)),
-    ("Nobody / everyone format", re.compile(r"\bnobody\s*[:—-]|\beveryone\s*[:—-]", re.I)),
-    ("Starter pack", re.compile(r"\bstarter\s*[- ]?pack\b", re.I)),
-    ("Expectation vs reality", re.compile(r"\bexpectation\b.{0,30}\breality\b|\bvs\.?\s+reality\b", re.I)),
-    ("Choose your fighter", re.compile(r"\bchoose\s+your\s+fighter\b", re.I)),
-    ("Tell me without telling me", re.compile(r"\btell\s+me\b.{0,50}\bwithout\s+telling\s+me\b", re.I)),
-    ("How it started / how it's going", re.compile(r"\bhow\s+it\s+started\b|\bhow\s+it's\s+going\b", re.I)),
+TIMEOUT = 25
+PAUSE_SECONDS = 2.0
+
+# Public Creative Center category IDs observed in its logged-out trend page.
+CATEGORIES = [
+    ("All categories", ""),
+    ("Beauty & Care", "11002"),
+    ("Fashion", "11003"),
+    ("Food & Beverage", "11010"),
+    ("Lifestyle & Leisure", "11013"),
+    ("Technology & Finance", "11015"),
 ]
-MANUAL_SOURCES = [
-    {"name": "TikTok Creative Center", "status": "manual", "url": "https://ads.tiktok.com/creative/creativeCenter/trends", "note": "Official trend discovery page. Its trend tables are not reliably exposed as an unauthenticated public feed to this scanner."},
-    {"name": "YouTube Shorts", "status": "manual", "url": "https://www.youtube.com/shorts/", "note": "Shorts discovery is personalized; YouTube documents a Trends page in its product, but does not expose a global public Shorts trend feed here."},
-    {"name": "Instagram Reels", "status": "manual", "url": "https://www.instagram.com/reels/", "note": "Public Reels discovery is not available as a reliable global unauthenticated trend feed."},
+SORTS = [
+    (1, "Views"),
+    (2, "Engagement rate"),
+    (3, "Six-second views"),
 ]
+COMMON_TAGS = {
+    "fyp", "foryou", "foryoupage", "viral", "trending", "tiktok",
+    "tiktokviral", "explore", "explorepage", "trend", "video",
+    "follow", "like", "funny", "comedy", "entertainment",
+}
 
 
-def now_iso():
+def iso_now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def get_json(url, params=None):
-    response = SESSION.get(url, params=params, timeout=TIMEOUT)
+def normalize_key(key):
+    return re.sub(r"[^a-z0-9]", "", str(key).lower())
+
+
+def deep_get(obj, aliases, default=None):
+    wanted = {normalize_key(x) for x in aliases}
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            if normalize_key(key) in wanted and value not in (None, ""):
+                return value
+        for value in obj.values():
+            found = deep_get(value, aliases, None)
+            if found not in (None, ""):
+                return found
+    elif isinstance(obj, list):
+        for value in obj:
+            found = deep_get(value, aliases, None)
+            if found not in (None, ""):
+                return found
+    return default
+
+
+def number(value):
+    if isinstance(value, dict):
+        value = value.get("value", value.get("count", value.get("text", 0)))
+    if isinstance(value, (int, float)):
+        return float(value)
+    text = str(value or "").strip().replace(",", "")
+    match = re.match(r"^([\d.]+)\s*([KMB])?$", text, re.I)
+    if not match:
+        return 0.0
+    multiplier = {"K": 1_000, "M": 1_000_000, "B": 1_000_000_000}.get((match.group(2) or "").upper(), 1)
+    return float(match.group(1)) * multiplier
+
+
+def as_list(value):
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return value
+    if isinstance(value, dict):
+        return list(value.values())
+    return [value]
+
+
+def clean_text(value):
+    if isinstance(value, list):
+        value = " ".join(str(x) for x in value)
+    if isinstance(value, dict):
+        value = value.get("name", value.get("title", value.get("text", "")))
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def parse_video(item, category, sort_name, week_end):
+    info = deep_get(item, ["itemInfo"], {}) or {}
+    author = deep_get(item, ["itemAuthorInfo"], {}) or {}
+    metrics = deep_get(item, ["itemMetrics"], {}) or {}
+
+    video_id = clean_text(deep_get(info, ["itemID", "videoID", "id"], deep_get(item, ["itemID", "videoID", "id"], "")))
+    handle = clean_text(deep_get(author, ["handlerName", "username", "uniqueId", "authorUsername"], ""))
+    if not video_id:
+        return None
+
+    title = clean_text(deep_get(info, ["title", "description", "desc", "caption", "text"], deep_get(item, ["title", "description", "caption"], "")))
+    supplied_url = clean_text(deep_get(info, ["shareURL", "shareUrl", "videoPageUrl", "webVideoUrl"], deep_get(item, ["shareURL", "shareUrl", "videoPageUrl", "webVideoUrl"], "")))
+    video_url = supplied_url if supplied_url.startswith("http") and "tiktok.com" in supplied_url else ""
+    if not video_url and handle:
+        video_url = f"https://www.tiktok.com/@{handle}/video/{video_id}"
+
+    cover = deep_get(info, ["coverUrl", "coverURL", "cover", "coverImage", "thumbnailURL", "videoCoverUrl"], deep_get(item, ["coverUrl", "coverURL", "coverImage", "thumbnailURL"], ""))
+    if isinstance(cover, dict):
+        cover = deep_get(cover, ["url", "src", "uri"], "")
+    if isinstance(cover, list):
+        cover = cover[0] if cover else ""
+    cover = clean_text(cover)
+
+    view_count = number(deep_get(metrics, ["videoViews", "views", "weeklyViews", "playCount"], deep_get(item, ["videoViews", "views", "weeklyViews", "playCount"], 0)))
+    organic_views = number(deep_get(metrics, ["organicVideoViews", "organicViews", "organicPlayCount"], deep_get(item, ["organicVideoViews", "organicViews"], 0)))
+    likes = number(deep_get(metrics, ["likes", "likeCount", "diggCount"], 0))
+    comments = number(deep_get(metrics, ["comments", "commentCount"], 0))
+    shares = number(deep_get(metrics, ["shares", "shareCount", "repostCount"], 0))
+    engagement_rate = number(deep_get(metrics, ["engagementRate", "engagement_rate"], 0))
+    if 0 < engagement_rate <= 1:
+        engagement_rate *= 100
+    six_second_rate = number(deep_get(metrics, ["sixSecondViewRate", "sixSecondViewsRate", "sixSecondViewRate"], 0))
+    if 0 < six_second_rate <= 1:
+        six_second_rate *= 100
+
+    followers = number(deep_get(author, ["followerCount", "followers", "fans", "follower"], 0))
+    sound_id = clean_text(deep_get(info, ["musicId", "musicID", "audioId", "soundId"], deep_get(item, ["musicId", "musicID", "audioId"], "")))
+    sound_name = clean_text(deep_get(info, ["musicTitle", "musicName", "audioTitle", "soundTitle"], deep_get(item, ["musicTitle", "musicName", "audioTitle"], "")))
+
+    tags = set(t.lower() for t in re.findall(r"(?<!\w)#([A-Za-z0-9_]{2,40})", title))
+    tag_value = deep_get(info, ["hashtags", "hashTags", "tagList"], deep_get(item, ["hashtags", "hashTags"], []))
+    for raw in as_list(tag_value):
+        if isinstance(raw, dict):
+            raw = deep_get(raw, ["name", "hashtagName", "title"], "")
+        raw = clean_text(raw).lstrip("#").lower()
+        if re.fullmatch(r"[a-z0-9_]{2,40}", raw):
+            tags.add(raw)
+
+    is_ad = deep_get(item, ["isAd", "is_ad", "sponsored"], deep_get(info, ["isAd", "is_ad", "sponsored"], False))
+    if isinstance(is_ad, str):
+        is_ad = is_ad.lower() in {"true", "1", "yes"}
+
+    return {
+        "id": video_id,
+        "title": title or "TikTok video (caption unavailable)",
+        "url": video_url,
+        "cover": cover if cover.startswith("http") else "",
+        "creator": handle or clean_text(deep_get(author, ["nickname", "displayName"], "Creator")),
+        "views": int(view_count),
+        "organic_views": int(organic_views),
+        "likes": int(likes),
+        "comments": int(comments),
+        "shares": int(shares),
+        "engagement_rate": round(engagement_rate, 2),
+        "six_second_rate": round(six_second_rate, 2),
+        "followers": int(followers),
+        "reach_ratio": round(view_count / max(1, followers), 2) if followers else None,
+        "sound_id": sound_id,
+        "sound_name": sound_name or ("Original audio" if sound_id else ""),
+        "hashtags": sorted(tags),
+        "category": category,
+        "sorts": [sort_name],
+        "week_ending": week_end,
+        "is_ad": bool(is_ad),
+    }
+
+
+def get_response(session, path, params=None):
+    response = session.get(f"{BASE}/{path}", headers=HEADERS, params=params, timeout=TIMEOUT)
     response.raise_for_status()
-    return response.json()
+    payload = response.json()
+    if isinstance(payload, dict) and payload.get("code") not in (None, 0, 200):
+        raise RuntimeError(str(payload.get("msg") or payload.get("message") or payload.get("code")))
+    return payload
 
 
-def text_only(value):
-    value = html.unescape(str(value or ""))
-    value = re.sub(r"<br\s*/?>", " ", value, flags=re.I)
-    value = re.sub(r"<[^>]+>", " ", value)
-    return re.sub(r"\s+", " ", value).strip()
-
-
-def safe_url(value):
-    value = html.unescape(str(value or "")).replace("&amp;", "&")
-    return value if value.startswith(("https://", "http://")) else ""
-
-
-def add_post(posts, *, post_id, platform, community, text, url, created_at="", likes=0,
-             replies=0, shares=0, media=None, media_type="", tags=None, extra=""):
-    body = text_only(text)
-    media = [safe_url(x) for x in (media or []) if safe_url(x)]
-    if not body and not media:
-        return
-    if not post_id:
-        post_id = url or f"{platform}:{len(posts)}"
-    posts.append({
-        "id": str(post_id), "platform": platform, "community": community,
-        "text": body[:700], "url": safe_url(url), "created_at": str(created_at or ""),
-        "likes": max(0, int(likes or 0)), "replies": max(0, int(replies or 0)),
-        "shares": max(0, int(shares or 0)), "media": media[:4],
-        "media_type": media_type, "tags": list(tags or [])[:12], "extra": extra[:120],
-    })
-
-
-def reddit_collect(posts):
-    successes, errors = 0, []
-    for sub in MEME_SUBREDDITS:
-        try:
-            data = get_json(f"https://www.reddit.com/r/{sub}/hot.json", {"raw_json": 1, "limit": 75, "t": "day"})
-            children = data.get("data", {}).get("children", [])
-            for child in children:
-                p = child.get("data", {})
-                if p.get("stickied"):
-                    continue
-                media = []
-                preview = p.get("preview", {}).get("images", [])
-                if preview:
-                    media.append(preview[0].get("source", {}).get("url", ""))
-                if p.get("thumbnail", "").startswith("http") and not media:
-                    media.append(p.get("thumbnail"))
-                gallery = p.get("media_metadata", {})
-                for item in list(gallery.values())[:3]:
-                    if item.get("s"):
-                        media.append(item["s"].get("u", ""))
-                video = p.get("media", {}).get("reddit_video", {})
-                target = p.get("url_overridden_by_dest", "")
-                if not media and re.search(r"\.(?:png|jpe?g|webp)(?:\?|$)", target, re.I):
-                    media.append(target)
-                media_type = "video" if video else ("image" if media else "link")
-                post_url = "https://www.reddit.com" + p.get("permalink", "")
-                add_post(posts, post_id="reddit:" + str(p.get("id", "")), platform="Reddit",
-                         community="r/" + sub, text=(p.get("title", "") + " " + p.get("selftext", "")),
-                         url=post_url, created_at=p.get("created_utc", ""), likes=p.get("score", 0),
-                         replies=p.get("num_comments", 0), media=media, media_type=media_type,
-                         tags=[p.get("link_flair_text") or ""])
-            successes += 1
-        except Exception as exc:
-            errors.append(f"r/{sub}: {str(exc)[:100]}")
-    if successes == 0:
-        raise RuntimeError("No meme communities could be read. " + " | ".join(errors[:2]))
-    return {"items": sum(1 for p in posts if p["platform"] == "Reddit"),
-            "communities": successes, "partial_errors": errors[:3]}
-
-
-def bluesky_collect(posts):
-    queries = ["meme", "brainrot", '"meme template"', "shitpost"]
-    errors = []
-    seen = set()
-    for query in queries:
-        try:
-            payload = get_json("https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts",
-                               {"q": query, "limit": 50, "sort": "latest"})
-            for item in payload.get("posts", []):
-                p = item.get("post", item)
-                uri = p.get("uri", "")
-                if not uri or uri in seen:
-                    continue
-                seen.add(uri)
-                record = p.get("record", {})
-                embed = p.get("embed", {}) or {}
-                media = []
-                typ = ""
-                for image in embed.get("images", []):
-                    media.append(image.get("thumb", ""))
-                    typ = "image"
-                if embed.get("thumbnail"):
-                    media.append(embed["thumbnail"])
-                    typ = "video" if "video" in str(embed.get("$type", "")) else "image"
-                author = p.get("author", {}).get("handle", "")
-                post_key = uri.rsplit("/", 1)[-1]
-                url = f"https://bsky.app/profile/{author}/post/{post_key}"
-                add_post(posts, post_id="bsky:" + uri, platform="Bluesky", community="Public posts",
-                         text=record.get("text", ""), url=url, created_at=record.get("createdAt", ""),
-                         likes=p.get("likeCount", 0), replies=p.get("replyCount", 0),
-                         shares=p.get("repostCount", 0), media=media, media_type=typ)
-        except Exception as exc:
-            errors.append(str(exc)[:120])
-    if not seen:
-        raise RuntimeError(errors[0] if errors else "No matching public posts returned")
-    return {"items": sum(1 for p in posts if p["platform"] == "Bluesky"), "queries": len(queries), "partial_errors": errors[:2]}
-
-
-def mastodon_collect(posts):
-    total, errors = 0, []
-    for host in ["mastodon.social", "mstdn.social"]:
-        try:
-            payload = get_json(f"https://{host}/api/v1/trends/statuses", {"limit": 40})
-            for status in payload:
-                tags = [t.get("name", "") for t in status.get("tags", [])]
-                media_items = status.get("media_attachments", [])
-                tagged_meme = any(t.lower().replace("_", "") in MEME_TAGS for t in tags)
-                body = text_only(status.get("content", ""))
-                meme_words = bool(re.search(r"\b(meme|memes|brainrot|shitpost|shitposting|reaction image)\b", body, re.I))
-                if not (tagged_meme or (media_items and meme_words)):
-                    continue
-                media = [m.get("preview_url") or m.get("url", "") for m in media_items]
-                add_post(posts, post_id="mastodon:" + str(status.get("id", "")), platform="Mastodon",
-                         community=host, text=body, url=status.get("url", ""),
-                         created_at=status.get("created_at", ""), likes=status.get("favourites_count", 0),
-                         replies=status.get("replies_count", 0), shares=status.get("reblogs_count", 0),
-                         media=media, media_type=(media_items[0].get("type", "") if media_items else ""), tags=tags)
-            total += 1
-        except Exception as exc:
-            errors.append(f"{host}: {str(exc)[:100]}")
-    if total == 0:
-        raise RuntimeError("No Mastodon trend endpoint succeeded. " + " | ".join(errors[:1]))
-    return {"items": sum(1 for p in posts if p["platform"] == "Mastodon"), "instances": total, "partial_errors": errors[:2]}
-
-
-def detect_format(post):
-    content = post.get("text", "")
-    for label, pattern in PATTERNS:
-        if pattern.search(content):
-            return "format:" + label.lower().replace(" ", "_").replace("…", ""), label
-    for tag in post.get("tags", []):
-        tag = re.sub(r"[^a-z0-9]", "", str(tag).lower())
-        if tag in MEME_TAGS and tag not in {"meme", "memes", "funny", "comedy", "parody"}:
-            return "tag:" + tag, "#" + tag
-    return "", ""
+def read_week_end(payload):
+    value = deep_get(payload, ["lastWeeklyEndTimestamp", "lastWeekEndTimestamp", "weekEndTimestamp"])
+    if value is None:
+        raise RuntimeError("TikTok overview did not include a weekly data timestamp")
+    return str(value)
 
 
 def load_history():
     try:
-        data = json.loads(HISTORY.read_text(encoding="utf-8"))
-        return data if isinstance(data.get("snapshots"), list) else {"snapshots": []}
+        data = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("weeks"), dict):
+            return data
     except Exception:
-        return {"snapshots": []}
+        pass
+    return {"weeks": {}}
 
 
-def build_results(posts, history, scanned_at):
-    formats = defaultdict(list)
-    for post in posts:
-        key, label = detect_format(post)
-        if key:
-            post["format_label"] = label
-            formats[key].append(post)
+def trend_clusters(videos):
+    audio_groups = defaultdict(list)
+    hashtag_groups = defaultdict(list)
+    for video in videos:
+        if video["sound_id"]:
+            audio_groups[video["sound_id"]].append(video)
+        for tag in video["hashtags"]:
+            if tag not in COMMON_TAGS:
+                hashtag_groups[tag].append(video)
 
-    previous_snapshots = history.get("snapshots", [])
-    current = {}
-    trends = []
-    for key, group in formats.items():
-        if len(group) < 2:
-            continue
-        platforms = sorted({p["platform"] for p in group})
-        engagement = sum(p["likes"] + p["shares"] * 2 + p["replies"] for p in group)
-        media_count = sum(bool(p["media"]) for p in group)
-        activity = engagement + len(group) * 10 + media_count * 5
-        current[key] = {"posts": len(group), "engagement": engagement, "activity": activity}
-        popularity = round(min(100, 15 * math.log1p(len(group)) + 11 * math.log1p(engagement) + 8 * max(0, len(platforms)-1) + 4 * media_count))
+    clusters = []
+    for sound_id, group in audio_groups.items():
+        creators = {v["creator"] for v in group if v["creator"]}
+        if len(group) >= 2 and len(creators) >= 2:
+            clusters.append({
+                "kind": "Sound",
+                "name": group[0]["sound_name"] or "TikTok sound",
+                "key": sound_id,
+                "posts": len(group),
+                "creators": len(creators),
+                "videos": group[:5],
+            })
+    for tag, group in hashtag_groups.items():
+        creators = {v["creator"] for v in group if v["creator"]}
+        if len(group) >= 3 and len(creators) >= 2:
+            clusters.append({
+                "kind": "Hashtag",
+                "name": "#" + tag,
+                "key": tag,
+                "posts": len(group),
+                "creators": len(creators),
+                "videos": group[:5],
+            })
 
-        recent = [s for s in previous_snapshots[-5:] if s.get("at")]
-        velocity = None
-        delta = None
-        if len(recent) >= 3:
-            old = recent[0].get("concepts", {}).get(key, {}).get("activity", 0)
-            new = activity
-            if old > 0:
-                growth = (new - old) / old
-                delta = round(growth * 100)
-                velocity = round(max(0, min(100, 50 + 25 * math.log2(1 + max(-0.95, growth))))) if growth > 0 else 0
-        confidence = "High" if len(group) >= 10 and len(platforms) >= 2 else ("Medium" if len(group) >= 5 and len(platforms) >= 2 else "Low")
-        sample = sorted(group, key=lambda p: p["likes"] + 2*p["shares"] + p["replies"], reverse=True)[:4]
-        trends.append({
-            "id": key, "name": group[0].get("format_label", "Meme format"),
-            "type": "format", "popularity": popularity, "momentum": velocity,
-            "momentum_change_pct": delta, "confidence": confidence,
-            "post_count": len(group), "platform_count": len(platforms), "platforms": platforms,
-            "engagement": engagement, "sample_posts": sample,
-            "why": f"Recognized format across {len(group)} qualifying posts on {len(platforms)} platform(s). Momentum appears only after at least four stored scans."
-        })
-
-    # Store a compact scan history for real comparisons on subsequent runs.
-    history.setdefault("snapshots", []).append({"at": scanned_at, "concepts": current})
-    history["snapshots"] = history["snapshots"][-MAX_HISTORY:]
-
-    trends.sort(key=lambda item: item["popularity"], reverse=True)
-    emerging = [t for t in trends if t["momentum"] is not None and t["momentum_change_pct"] is not None and t["momentum_change_pct"] >= 10]
-    emerging.sort(key=lambda item: (item["momentum"] or 0, item["momentum_change_pct"] or 0), reverse=True)
-    posts_sorted = sorted(posts, key=lambda p: (p["likes"] + 2*p["shares"] + p["replies"], bool(p["media"])), reverse=True)
-    # Keep post evidence visible even when no reusable format has repeated yet.
-    for post in posts_sorted:
-        post["format_label"] = detect_format(post)[1]
-    return trends[:30], emerging[:20], posts_sorted[:60], history
+    for cluster in clusters:
+        repetition = min(45, cluster["posts"] * 9)
+        creator_spread = min(30, cluster["creators"] * 7)
+        reach = sum(v["reach_ratio"] or 0 for v in cluster["videos"]) / max(1, len(cluster["videos"]))
+        reach_score = min(25, round(8 * math.log2(1 + reach)))
+        cluster["signal_score"] = min(100, repetition + creator_spread + reach_score)
+        cluster["explanation"] = (
+            f"Found in {cluster['posts']} sampled organic-trend videos from "
+            f"{cluster['creators']} creators. This is a repetition signal, not a prediction."
+        )
+    return sorted(clusters, key=lambda x: (x["signal_score"], x["posts"], x["creators"]), reverse=True)
 
 
 def main():
-    DATA.mkdir(parents=True, exist_ok=True)
-    posts, sources = [], []
-    for name, fn in [
-        ("Reddit meme communities", reddit_collect),
-        ("Bluesky meme search", bluesky_collect),
-        ("Mastodon meme-tagged trends", mastodon_collect),
-    ]:
-        before = len(posts)
-        try:
-            detail = fn(posts)
-            source_status = "partial" if detail.get("partial_errors") else "ok"
-            sources.append({"name": name, "status": source_status, "items": len(posts)-before, "detail": detail})
-        except Exception as exc:
-            sources.append({"name": name, "status": "unavailable", "items": len(posts)-before, "error": str(exc)[:220]})
-    # Keep visual media posts or captions matching an explicit meme format.
-    # This filters out generic text-only chatter such as ordinary status updates.
-    posts = [post for post in posts if post.get("media") or detect_format(post)[0]]
-    for source in sources:
-        if source["name"].startswith("Reddit"):
-            source["items"] = sum(1 for post in posts if post["platform"] == "Reddit")
-        elif source["name"].startswith("Bluesky"):
-            source["items"] = sum(1 for post in posts if post["platform"] == "Bluesky")
-        elif source["name"].startswith("Mastodon"):
-            source["items"] = sum(1 for post in posts if post["platform"] == "Mastodon")
-    sources.extend(MANUAL_SOURCES)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    session = requests.Session(impersonate="chrome124")
+    session.headers.update(HEADERS)
 
-    # A candidate post must come from a meme-focused community, meme search, or meme-tagged feed.
-    # We deliberately do not turn arbitrary news/search terms into memes.
-    scanned_at = now_iso()
+    overview = get_response(session, "GetTopContentsOverview")
+    week_end = read_week_end(overview)
+
+    by_id = {}
+    request_results = []
+    for category, category_id in CATEGORIES:
+        for sort_id, sort_name in SORTS:
+            params = {
+                "countryCode": "US",
+                "contentLabelIDs": category_id,
+                "orderByMetric": sort_id,
+                "organicOnly": "true",
+                "periodDimension": 3,
+                "periodEndTimestamp": week_end,
+                "page": 1,
+                "limit": 20,
+            }
+            try:
+                payload = get_response(session, "CreativeCenterGetTopContentsList", params=params)
+                entity_infos = deep_get(payload, ["entityInfos"], [])
+                items = as_list(entity_infos)
+                added = 0
+                for item in items:
+                    parsed = parse_video(item, category, sort_name, week_end)
+                    if not parsed or parsed["is_ad"]:
+                        continue
+                    key = parsed["id"]
+                    if key in by_id:
+                        existing = by_id[key]
+                        existing["categories"] = sorted(set(existing.get("categories", [existing["category"]])) | {category})
+                        existing["sorts"] = sorted(set(existing["sorts"]) | {sort_name})
+                        for field in ["views", "organic_views", "likes", "comments", "shares", "engagement_rate", "six_second_rate", "followers"]:
+                            existing[field] = max(existing.get(field, 0), parsed.get(field, 0))
+                        if not existing.get("cover") and parsed.get("cover"):
+                            existing["cover"] = parsed["cover"]
+                        if not existing.get("sound_id") and parsed.get("sound_id"):
+                            existing["sound_id"] = parsed["sound_id"]
+                            existing["sound_name"] = parsed.get("sound_name", "")
+                        existing["hashtags"] = sorted(set(existing["hashtags"]) | set(parsed["hashtags"]))
+                    else:
+                        parsed["categories"] = [category]
+                        by_id[key] = parsed
+                    added += 1
+                request_results.append({"category": category, "sort": sort_name, "ok": True, "items": added})
+            except Exception as exc:
+                request_results.append({"category": category, "sort": sort_name, "ok": False, "error": str(exc)[:180]})
+            time.sleep(PAUSE_SECONDS)
+
+    videos = list(by_id.values())
+    videos.sort(key=lambda v: (v["engagement_rate"], v["reach_ratio"] or 0, v["views"]), reverse=True)
+    clusters = trend_clusters(videos)
+
+    # Compare snapshots only when TikTok advances to a new weekly data window.
     history = load_history()
-    trends, emerging, recent_posts, history = build_results(posts, history, scanned_at)
+    prior_week = history["weeks"].get(week_end)
+    if prior_week is None:
+        history["weeks"][week_end] = {
+            "captured_at": iso_now(),
+            "video_ids": [v["id"] for v in videos],
+            "clusters": [{"kind": c["kind"], "key": c["key"], "posts": c["posts"], "creators": c["creators"]} for c in clusters],
+        }
+    history["weeks"] = dict(list(history["weeks"].items())[-12:])
+    HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    ok_count = sum(1 for r in request_results if r["ok"])
     latest = {
-        "schema_version": 2,
-        "updated_at": scanned_at,
-        "sources": sources,
-        "trends": trends,
-        "emerging": emerging,
-        "posts": recent_posts,
-        "record_count": len(posts),
-        "history_scans": len(history.get("snapshots", [])),
-        "history_required": 4,
-        "disclaimer": "Meme-focused public-post signals only. Not comprehensive platform coverage. Scores summarize collected public engagement; they do not estimate total views or guarantee future virality.",
+        "schema_version": 3,
+        "updated_at": iso_now(),
+        "platform": "TikTok",
+        "country": "US",
+        "data_window": week_end,
+        "source": {
+            "name": "TikTok Creative Center — public organic trending videos",
+            "url": "https://ads.tiktok.com/creative/creativeCenter/trends",
+            "status": "ok" if ok_count == len(request_results) else ("partial" if ok_count else "unavailable"),
+            "requests_ok": ok_count,
+            "requests_total": len(request_results),
+            "request_results": request_results,
+            "note": "Logged-out public Creative Center sample. Coverage is limited; it is not the full TikTok feed.",
+        },
+        "videos": videos[:80],
+        "clusters": clusters[:30],
+        "record_count": len(videos),
+        "history_weeks": len(history["weeks"]),
+        "instagram": {
+            "status": "not_connected",
+            "note": "No reliable global public Reels trend feed is available to this no-login, no-key collector. Not represented as monitored.",
+        },
+        "youtube": {
+            "status": "not_in_scope",
+            "note": "Omitted by design: short-form meme discovery is the priority.",
+        },
+        "disclaimer": "TikTok Creative Center's logged-out organic trend sample, US only. These are ranked public videos and repeated sound/hashtag signals, not a complete For You feed or a guarantee of meme virality. Creative Center categories are not meme labels.",
     }
-    LATEST.write_text(json.dumps(latest, ensure_ascii=False, indent=2), encoding="utf-8")
-    HISTORY.write_text(json.dumps(history, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(json.dumps({"posts": len(posts), "formats": len(trends), "emerging": len(emerging), "sources": sources}, ensure_ascii=False))
+    LATEST_FILE.write_text(json.dumps(latest, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({
+        "videos": len(videos),
+        "clusters": len(clusters),
+        "week_end": week_end,
+        "requests_ok": ok_count,
+        "requests_total": len(request_results),
+    }, ensure_ascii=False))
 
 
 if __name__ == "__main__":
