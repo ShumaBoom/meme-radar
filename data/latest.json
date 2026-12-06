@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-06T17:39:49.373496+00:00",
+  "updated_at": "2026-12-06T17:40:27.829249+00:00",
   "source_name": "MemeStand public editorial rankings",
   "sources": [
     {
@@ -67,7 +67,7 @@
       "why_trending": "First seen on MemeStand November 4, 2026 . Peak rank: #1 today ( Nov 4, 2026 ); #1 this week ( Nov 4, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 4, 2026",
-      "momentum_score": null,
+      "momentum_score": 98.3,
       "image": "",
       "source": "MemeStand",
       "week_rank": 1
@@ -117,7 +117,7 @@
       "why_trending": "First seen on MemeStand November 4, 2026 . Peak rank: #2 today ( Nov 4, 2026 ); #2 this week ( Nov 5, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 4, 2026",
-      "momentum_score": null,
+      "momentum_score": 89.0,
       "image": "",
       "source": "MemeStand",
       "week_rank": 2
@@ -157,7 +157,7 @@
       "why_trending": "First seen on MemeStand November 1, 2026 . Peak rank: #1 this week ( Nov 1, 2026 ); #2 this month ( Nov 1, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 1, 2026",
-      "momentum_score": null,
+      "momentum_score": 87.5,
       "image": "",
       "source": "MemeStand",
       "week_rank": 4
@@ -197,7 +197,7 @@
       "why_trending": "First seen on MemeStand November 13, 2026 . Peak rank: #6 this week ( Nov 13, 2026 ); #7 this month ( Nov 13, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 13, 2026",
-      "momentum_score": null,
+      "momentum_score": 83.9,
       "image": "",
       "source": "MemeStand",
       "week_rank": 7
@@ -247,7 +247,7 @@
       "why_trending": "First seen on MemeStand November 20, 2026 . Peak rank: #1 today ( Nov 20, 2026 ); #8 this week ( Nov 25, 2026 ); #9 this month ( Nov 25, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 20, 2026",
-      "momentum_score": null,
+      "momentum_score": 82.1,
       "image": "",
       "source": "MemeStand",
       "week_rank": 8
@@ -294,7 +294,7 @@
       "why_trending": "First seen on MemeStand November 4, 2026 . Peak rank: #1 today ( Nov 4, 2026 ); #1 this week ( Nov 4, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 4, 2026",
-      "momentum_score": null,
+      "momentum_score": 98.3,
       "image": "",
       "source": "MemeStand",
       "week_rank": 1
@@ -344,7 +344,7 @@
       "why_trending": "First seen on MemeStand November 4, 2026 . Peak rank: #2 today ( Nov 4, 2026 ); #2 this week ( Nov 5, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 4, 2026",
-      "momentum_score": null,
+      "momentum_score": 89.0,
       "image": "",
       "source": "MemeStand",
       "week_rank": 2
@@ -384,7 +384,7 @@
       "why_trending": "First seen on MemeStand November 1, 2026 . Peak rank: #1 this week ( Nov 1, 2026 ); #2 this month ( Nov 1, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 1, 2026",
-      "momentum_score": null,
+      "momentum_score": 87.5,
       "image": "",
       "source": "MemeStand",
       "week_rank": 4
@@ -424,7 +424,7 @@
       "why_trending": "First seen on MemeStand November 13, 2026 . Peak rank: #6 this week ( Nov 13, 2026 ); #7 this month ( Nov 13, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 13, 2026",
-      "momentum_score": null,
+      "momentum_score": 83.9,
       "image": "",
       "source": "MemeStand",
       "week_rank": 7
@@ -474,7 +474,7 @@
       "why_trending": "First seen on MemeStand November 20, 2026 . Peak rank: #1 today ( Nov 20, 2026 ); #8 this week ( Nov 25, 2026 ); #9 this month ( Nov 25, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 20, 2026",
-      "momentum_score": null,
+      "momentum_score": 82.1,
       "image": "",
       "source": "MemeStand",
       "week_rank": 8
