@@ -1,29 +1,27 @@
 # Meme Radar
 
-Meme Radar is a short-form trend discovery dashboard. This build focuses on real organic videos and repeated sounds/hashtags rather than generic news headlines.
+Meme Radar is a short-form meme discovery prototype. It now tries to read public TikTok topic pages and Instagram's logged-out Reels page directly, without user accounts or API keys.
 
-## Current automatic source
+## Current collection approach
 
-- **TikTok Creative Center (US, logged-out public sample):** retrieves organic trending videos from the publicly exposed Creative Center page data. It requests the all-category list plus five category views, ranked by views, engagement rate, and six-second views.
-- Video cards show the original clip, its cover when available, caption, creator, view and engagement metrics, and any detected sound/hashtags.
-- Repeated sound IDs and hashtags are grouped only when they appear across multiple sampled videos and creators. The resulting score is a discovery signal, not a prediction of virality.
+- **TikTok:** public topic pages seeded with meme-related phrases (meme, brainrot, reaction meme, and other current meme topics). The collector reads publicly embedded video data where the page exposes it.
+- **Instagram:** attempts to parse the logged-out public Reels page. Instagram may return a login wall or block automated collection; the dashboard reports that rather than pretending the platform is covered.
+- Posts with clear paid/sponsored/partner disclosures are filtered.
+- Repeated sounds and hashtags are grouped only across multiple posts and creators. View growth is compared between scans where the public page exposes stable counters.
+- There are no Reddit, Bluesky, Mastodon, Google Trends, Hacker News, or YouTube sources in this build.
 
-## Honest limitations
+## Important limitations
 
-- TikTok does not publish a documented public Creative Center API. The collector uses an undocumented endpoint used by the logged-out Creative Center page. TikTok can change or block it at any time.
-- Logged-out access is limited. Current field testing reported four videos per request, and US-only results for the video ranking. The collector therefore uses a limited US sample, not the full For You feed or worldwide TikTok.
-- The Creative Center ranking is weekly. The workflow runs once daily to store snapshots without repeatedly requesting the same weekly list every 15 minutes.
-- The collector requests organic-only results and discards results explicitly marked as ads. This is intended to avoid ad-heavy results, but it cannot guarantee every returned post is organically popular.
-- **Instagram Reels is not automatically monitored** in this no-login/no-key build. There is no dependable global public Reels trending feed accessible to this collector. It is not represented as scanned.
-- YouTube is omitted because this project prioritizes short-form meme discovery rather than general video trends.
-- A popular short video is not necessarily a meme. Repeated audio/hashtags are clues; the collector does not yet perform full visual or audio understanding of each video.
+- Topic pages are not TikTok's personalized For You feed or signed-in search. The initial topic list is a seed, not a complete discovery universe.
+- TikTok and Instagram can change page structure, block datacenter requests, or return login/verification pages. The collector does not bypass those barriers.
+- Some video information may not be present in the page HTML. No caption, sound, view count, or cover is invented when missing.
+- Paid-post detection uses public disclosure text and flags; disclosure can be missing or inconsistent.
+- This prototype does not yet perform full AI visual/audio understanding of every clip. Repeated sounds, tags, captions, creators, and observed view growth are clues for human review, not proof that a clip is a meme.
+- The scheduled workflow runs every 30 minutes. GitHub Actions can delay scheduled runs.
 
-## Run and publish
+## Publish
 
-1. Open **Actions** and enable workflows if GitHub asks.
-2. The collector runs automatically once daily and when relevant code files are pushed.
-3. Open **Settings → Pages** and use **Deploy from a branch**, branch main, folder /(root).
-4. Dashboard: https://shumaboom.github.io/meme-radar/
+GitHub Pages serves the dashboard at https://shumaboom.github.io/meme-radar/
 
-No user API key, login, or local server is required for the current TikTok source.
+The GitHub Actions workflow collects data automatically. No user API key, login, or local server is required. If a platform blocks the public request, its status appears as unavailable.
 
