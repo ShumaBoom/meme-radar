@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-06T17:38:50.574961+00:00",
+  "updated_at": "2026-12-06T17:39:49.373496+00:00",
   "source_name": "MemeStand public editorial rankings",
   "sources": [
     {
@@ -41,258 +41,34 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
           "label": "@leehoustonx"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq/video/7705632105266564366",
+          "label": "TikTok"
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/reel/DfMHsr-hYPF/",
+          "label": "Instagram / @kevinwinnik"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@boby.biggsjohnson/video/7703585816429235487",
+          "label": "TikTok / @boby.biggsjohnson"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
         }
       ],
-      "summary": "Per Know Your Meme, the original clip is an AI-generated video, not a filmed comedy sketch that was remade later. A man sits down at a modern cafe on what he thinks is a chair. When another person walks in, he realizes he is sitting on the metal table instead of the concrete bench. Later posts are further AI edits that keep that mix-up and replace the people.",
+      "summary": "Per Know Your Meme, the original clip is an AI-generated video, not a filmed comedy sketch that was remade later. A man sits down at a modern cafe on what he thinks is a chair. When another person walks in, he realizes he is sitting on the metal table instead of the concrete bench. Later posts are further AI edits that keep that mix-up and replace the people",
       "why_trending": "First seen on MemeStand November 4, 2026 . Peak rank: #1 today ( Nov 4, 2026 ); #1 this week ( Nov 4, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 4, 2026",
       "momentum_score": null,
-      "image": "https://memestand.com/images/fancy-cafe.jpg",
-      "source": "MemeStand",
-      "week_rank": 1,
-      "details_error": "could not convert string to float: '98.3.'"
-    },
-    {
-      "slug": "microsoft-364",
-      "title": "'Microsoft 364': Outage Jokers Dock a Day From Microsoft 365 as Outlook and Teams Go Dark",
-      "period": "This week",
-      "rank": 1,
-      "platform": "TikTok",
-      "creator": "leehoustonx",
-      "original_url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-      "explainer_url": "https://memestand.com/meme/microsoft-364/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-          "label": "@leehoustonx"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/DesIK5_S-7A/",
-          "label": "@seiyaposting"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/De00ijxjhPR/",
-          "label": "@kleinhila"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@kavithageorge/video/7703044626931895583",
-          "label": "@kavithageorge"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@larpniverse/video/7707635922652630285",
-          "label": "@larpniverse"
-        }
-      ],
-      "summary": "A joke name for Microsoft 365 during its long outage: because the service was down for about a day, people said it should be called \"Microsoft 364.\" It shows up as a plain one-liner, as an edited Microsoft logo with the 5 swapped for a 4, and in office-worker jokes about getting the day off from Outlook and Teams.",
-      "why_trending": "First seen on MemeStand November 14, 2026 . Peak rank: #1 today ( Nov 14, 2026 ); #3 this week ( Nov 14, 2026 ); #4 this month ( Nov 14, 2026 ).",
-      "stage": "Peaking",
-      "first_seen": "November 14, 2026",
-      "momentum_score": null,
-      "image": "https://memestand.com/images/fancy-cafe.jpg",
-      "source": "MemeStand",
-      "week_rank": 1,
-      "details_error": "could not convert string to float: '88.7.'"
-    },
-    {
-      "slug": "jensen-huang-spy",
-      "title": "'Enjoying a Succulent Chinese Spy?': Memes About Nvidia CEO Jensen Huang's Reported Spy-affair Story Remix the 'Succulent Chinese Meal' Clip",
-      "period": "This week",
-      "rank": 1,
-      "platform": "TikTok",
-      "creator": "leehoustonx",
-      "original_url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-      "explainer_url": "https://memestand.com/meme/jensen-huang-spy/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-          "label": "@leehoustonx"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/DesIK5_S-7A/",
-          "label": "@seiyaposting"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/De00ijxjhPR/",
-          "label": "@kleinhila"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@kavithageorge/video/7703044626931895583",
-          "label": "@kavithageorge"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@larpniverse/video/7707635922652630285",
-          "label": "@larpniverse"
-        }
-      ],
-      "summary": "Jensen Huang spy memes joke about reports that NVIDIA's CEO was close to a businesswoman whom American intelligence agencies allegedly tied to Chinese spying, after he acknowledged infidelity in a November 2026 statement, per Know Your Meme. The ranked image pastes Huang's face onto the man in the old \"Succulent Chinese Meal\" arrest clip and swaps the line to \"enjoying a succulent chinese spy?\". Other posts play on phrases like \"Chinese",
-      "why_trending": "First seen on MemeStand November 10, 2026 . Peak rank: #1 today ( Nov 10, 2026 ); #4 this week ( Nov 13, 2026 ); #5 this month ( Nov 13, 2026 ).",
-      "stage": "Peaking",
-      "first_seen": "November 10, 2026",
-      "momentum_score": null,
-      "image": "https://memestand.com/images/fancy-cafe.jpg",
-      "source": "MemeStand",
-      "week_rank": 1,
-      "details_error": "could not convert string to float: '87.2.'"
-    },
-    {
-      "slug": "anakin-skywalker-gen-z-male-rage",
-      "title": "Anakin Skywalker Becomes the Face of Gen Z Male Rage",
-      "period": "This week",
-      "rank": 1,
-      "platform": "TikTok",
-      "creator": "leehoustonx",
-      "original_url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-      "explainer_url": "https://memestand.com/meme/anakin-skywalker-gen-z-male-rage/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-          "label": "@leehoustonx"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/DesIK5_S-7A/",
-          "label": "@seiyaposting"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/De00ijxjhPR/",
-          "label": "@kleinhila"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@kavithageorge/video/7703044626931895583",
-          "label": "@kavithageorge"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@larpniverse/video/7707635922652630285",
-          "label": "@larpniverse"
-        }
-      ],
-      "summary": "Star Wars prequel memes that cast Anakin Skywalker as a stand-in for frustrated young men. Scenes of Anakin arguing with the Jedi Council or Obi-Wan are captioned with complaints about debt, dating, jobs and AI, framing his fall to the Dark Side as generational burnout. Some posts are sincere and some are ironic, and people use it from every political angle.",
-      "why_trending": "First seen on MemeStand November 1, 2026 . Peak rank: #4 this week ( Nov 4, 2026 ); #5 this month ( Nov 4, 2026 ).",
-      "stage": "Peaking",
-      "first_seen": "November 1, 2026",
-      "momentum_score": null,
-      "image": "https://memestand.com/images/fancy-cafe.jpg",
-      "source": "MemeStand",
-      "week_rank": 1,
-      "details_error": "could not convert string to float: '85.7.'"
-    },
-    {
-      "slug": "kangaroo-dad-jacked",
-      "title": "'The Dad???': a Kangaroo Mom and Wobbly Joey, Then the Camera Pans to a Dad Built Like a Bodybuilder",
-      "period": "This week",
-      "rank": 1,
-      "platform": "TikTok",
-      "creator": "leehoustonx",
-      "original_url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-      "explainer_url": "https://memestand.com/meme/kangaroo-dad-jacked/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-          "label": "@leehoustonx"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/DesIK5_S-7A/",
-          "label": "@seiyaposting"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/De00ijxjhPR/",
-          "label": "@kleinhila"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@kavithageorge/video/7703044626931895583",
-          "label": "@kavithageorge"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@larpniverse/video/7707635922652630285",
-          "label": "@larpniverse"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "A wildlife clip that starts with a kangaroo mother and her clumsy joey, then reveals the father: a very muscular male kangaroo. The joke is the reveal itself, and people quote it with variations of 'THE DAD???' as the punchline.",
-      "why_trending": "First seen on MemeStand November 19, 2026 . Peak rank: #1 today ( Nov 19, 2026 ); #9 this week ( Nov 19, 2026 ).",
-      "stage": "Peaking",
-      "first_seen": "November 19, 2026",
-      "momentum_score": 80.0,
-      "image": "https://memestand.com/images/fancy-cafe.jpg",
-      "source": "MemeStand",
-      "week_rank": 1
-    },
-    {
-      "slug": "copy-gif-orange-cat",
-      "title": "Orange 'Karate Cat' Gif Floods X as Users Discover They Can Copy Gifs",
-      "period": "This week",
-      "rank": 1,
-      "platform": "TikTok",
-      "creator": "leehoustonx",
-      "original_url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-      "explainer_url": "https://memestand.com/meme/copy-gif-orange-cat/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-          "label": "@leehoustonx"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/DesIK5_S-7A/",
-          "label": "@seiyaposting"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/De00ijxjhPR/",
-          "label": "@kleinhila"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@kavithageorge/video/7703044626931895583",
-          "label": "@kavithageorge"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@larpniverse/video/7707635922652630285",
-          "label": "@larpniverse"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq/video/7706695220351536398",
-          "label": "TikTok"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "A short looping GIF shows an orange-and-white cat standing on its hind legs on a wet street at night, throwing its front paws around like it is boxing. It took off when people on X realized they could copy a GIF from someone else's post and reuse it, so the same cat suddenly turned up everywhere with captions like \"I didn't know you could copy GIFs.\" People ",
-      "why_trending": "First seen on MemeStand November 10, 2026 . Peak rank: #2 today ( Nov 10, 2026 ); #7 this week ( Nov 10, 2026 ); #9 this month ( Nov 10, 2026 ).",
-      "stage": "Peaking",
-      "first_seen": "November 10, 2026",
-      "momentum_score": 80.0,
-      "image": "https://memestand.com/images/fancy-cafe.jpg",
+      "image": "",
       "source": "MemeStand",
       "week_rank": 1
     },
@@ -341,8 +117,8 @@
       "why_trending": "First seen on MemeStand November 4, 2026 . Peak rank: #2 today ( Nov 4, 2026 ); #2 this week ( Nov 5, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 4, 2026",
-      "momentum_score": 89.0,
-      "image": "https://memestand.com/images/frutiger-aero-yams.jpg",
+      "momentum_score": null,
+      "image": "",
       "source": "MemeStand",
       "week_rank": 2
     },
@@ -360,17 +136,31 @@
           "platform": "Instagram",
           "url": "https://www.instagram.com/p/De00ijxjhPR/",
           "label": "@kleinhila"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@gmcnews/video/7701593523144936718",
+          "label": "TikTok / @gmcnews"
+        },
+        {
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/watch?v=YhHhcVsWg0g",
+          "label": "YouTube / Scroll Deep"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
         }
       ],
-      "summary": "A wave of reaction memes about H3 Podcast co-host Ethan Klein after his wife, Hila Klein, publicly accused him of having an affair. Much of the humor plays on his long-running image as a devoted \"wife guy,\" and a spin-off called \"Kleinification\" uses AI to paste him into unrelated clips. These are online reactions to allegations, not statements of fact about anyone involved.",
+      "summary": "A wave of reaction memes about H3 Podcast co-host Ethan Klein after his wife, Hila Klein, publicly accused him of having an affair. Much of the humor plays on his long-running image as a devoted \"wife guy,\" and a spin-off called \"Kleinification\" uses AI to paste him into unrelated clips. These are online reactions to allegations, not statements of fact about",
       "why_trending": "First seen on MemeStand November 1, 2026 . Peak rank: #1 this week ( Nov 1, 2026 ); #2 this month ( Nov 1, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 1, 2026",
       "momentum_score": null,
-      "image": "https://memestand.com/images/ethan-klein.jpg",
+      "image": "",
       "source": "MemeStand",
-      "week_rank": 4,
-      "details_error": "could not convert string to float: '87.5.'"
+      "week_rank": 4
     },
     {
       "slug": "bicep-heart-trend",
@@ -386,17 +176,31 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@kavithageorge/video/7703044626931895583",
           "label": "@kavithageorge"
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/p/DfVPTdPhp14/",
+          "label": "@jennifer_jinn on Instagram"
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/reel/DfRcxJwylw6/",
+          "label": "Instagram / @baldbangbaddie"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
         }
       ],
-      "summary": "A pose trend where someone flexes one bicep, lets the fingertips of that hand rest on the forearm, and fills the gap with the other hand curved into a C, so the arm and hands form a heart. It works as a flex and a cute gesture at the same time, which is the whole appeal. People post their own attempts, tutorials, couple versions and joke takes on how lopsided their hearts come out, and fans make edits of celebrities and characters doing",
+      "summary": "A pose trend where someone flexes one bicep, lets the fingertips of that hand rest on the forearm, and fills the gap with the other hand curved into a C, so the arm and hands form a heart. It works as a flex and a cute gesture at the same time, which is the whole appeal. People post their own attempts, tutorials, couple versions and joke takes on how lopside",
       "why_trending": "First seen on MemeStand November 13, 2026 . Peak rank: #6 this week ( Nov 13, 2026 ); #7 this month ( Nov 13, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 13, 2026",
       "momentum_score": null,
-      "image": "https://memestand.com/images/bicep-heart-trend.jpg",
+      "image": "",
       "source": "MemeStand",
-      "week_rank": 7,
-      "details_error": "could not convert string to float: '83.9.'"
+      "week_rank": 7
     },
     {
       "slug": "huss-huss-huss-in-this-town",
@@ -412,6 +216,31 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@larpniverse/video/7707635922652630285",
           "label": "@larpniverse"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq/video/7713055300361653517",
+          "label": "TikTok"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@djfunkyehh/video/7708300332509449493",
+          "label": "@djfunkyehh remix on TikTok"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@the_devonmaid/video/7708927294848371990",
+          "label": "TikTok / @the_devonmaid (lip dub)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@balleronibolonga/video/7710122362405932301",
+          "label": "TikTok / @balleronibolonga ('In this town' remake, 7.0M views)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
         }
       ],
       "summary": "A Roblox animation in which a blocky character explains that everybody in his town goes out partying except him, while he stays home dribbling a basketball and puffing \"huss, huss, huss.\" The audio became a lip-dub and remix sound: people use it to show themselves practicing a hobby while everyone else is out.",
@@ -419,10 +248,9 @@
       "stage": "Peaking",
       "first_seen": "November 20, 2026",
       "momentum_score": null,
-      "image": "https://memestand.com/images/huss-huss-huss-in-this-town.jpg",
+      "image": "",
       "source": "MemeStand",
-      "week_rank": 8,
-      "details_error": "could not convert string to float: '82.1.'"
+      "week_rank": 8
     }
   ],
   "memes": [
@@ -440,258 +268,34 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
           "label": "@leehoustonx"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq/video/7705632105266564366",
+          "label": "TikTok"
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/reel/DfMHsr-hYPF/",
+          "label": "Instagram / @kevinwinnik"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@boby.biggsjohnson/video/7703585816429235487",
+          "label": "TikTok / @boby.biggsjohnson"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
         }
       ],
-      "summary": "Per Know Your Meme, the original clip is an AI-generated video, not a filmed comedy sketch that was remade later. A man sits down at a modern cafe on what he thinks is a chair. When another person walks in, he realizes he is sitting on the metal table instead of the concrete bench. Later posts are further AI edits that keep that mix-up and replace the people.",
+      "summary": "Per Know Your Meme, the original clip is an AI-generated video, not a filmed comedy sketch that was remade later. A man sits down at a modern cafe on what he thinks is a chair. When another person walks in, he realizes he is sitting on the metal table instead of the concrete bench. Later posts are further AI edits that keep that mix-up and replace the people",
       "why_trending": "First seen on MemeStand November 4, 2026 . Peak rank: #1 today ( Nov 4, 2026 ); #1 this week ( Nov 4, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 4, 2026",
       "momentum_score": null,
-      "image": "https://memestand.com/images/fancy-cafe.jpg",
-      "source": "MemeStand",
-      "week_rank": 1,
-      "details_error": "could not convert string to float: '98.3.'"
-    },
-    {
-      "slug": "microsoft-364",
-      "title": "'Microsoft 364': Outage Jokers Dock a Day From Microsoft 365 as Outlook and Teams Go Dark",
-      "period": "This week",
-      "rank": 1,
-      "platform": "TikTok",
-      "creator": "leehoustonx",
-      "original_url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-      "explainer_url": "https://memestand.com/meme/microsoft-364/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-          "label": "@leehoustonx"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/DesIK5_S-7A/",
-          "label": "@seiyaposting"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/De00ijxjhPR/",
-          "label": "@kleinhila"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@kavithageorge/video/7703044626931895583",
-          "label": "@kavithageorge"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@larpniverse/video/7707635922652630285",
-          "label": "@larpniverse"
-        }
-      ],
-      "summary": "A joke name for Microsoft 365 during its long outage: because the service was down for about a day, people said it should be called \"Microsoft 364.\" It shows up as a plain one-liner, as an edited Microsoft logo with the 5 swapped for a 4, and in office-worker jokes about getting the day off from Outlook and Teams.",
-      "why_trending": "First seen on MemeStand November 14, 2026 . Peak rank: #1 today ( Nov 14, 2026 ); #3 this week ( Nov 14, 2026 ); #4 this month ( Nov 14, 2026 ).",
-      "stage": "Peaking",
-      "first_seen": "November 14, 2026",
-      "momentum_score": null,
-      "image": "https://memestand.com/images/fancy-cafe.jpg",
-      "source": "MemeStand",
-      "week_rank": 1,
-      "details_error": "could not convert string to float: '88.7.'"
-    },
-    {
-      "slug": "jensen-huang-spy",
-      "title": "'Enjoying a Succulent Chinese Spy?': Memes About Nvidia CEO Jensen Huang's Reported Spy-affair Story Remix the 'Succulent Chinese Meal' Clip",
-      "period": "This week",
-      "rank": 1,
-      "platform": "TikTok",
-      "creator": "leehoustonx",
-      "original_url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-      "explainer_url": "https://memestand.com/meme/jensen-huang-spy/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-          "label": "@leehoustonx"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/DesIK5_S-7A/",
-          "label": "@seiyaposting"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/De00ijxjhPR/",
-          "label": "@kleinhila"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@kavithageorge/video/7703044626931895583",
-          "label": "@kavithageorge"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@larpniverse/video/7707635922652630285",
-          "label": "@larpniverse"
-        }
-      ],
-      "summary": "Jensen Huang spy memes joke about reports that NVIDIA's CEO was close to a businesswoman whom American intelligence agencies allegedly tied to Chinese spying, after he acknowledged infidelity in a November 2026 statement, per Know Your Meme. The ranked image pastes Huang's face onto the man in the old \"Succulent Chinese Meal\" arrest clip and swaps the line to \"enjoying a succulent chinese spy?\". Other posts play on phrases like \"Chinese",
-      "why_trending": "First seen on MemeStand November 10, 2026 . Peak rank: #1 today ( Nov 10, 2026 ); #4 this week ( Nov 13, 2026 ); #5 this month ( Nov 13, 2026 ).",
-      "stage": "Peaking",
-      "first_seen": "November 10, 2026",
-      "momentum_score": null,
-      "image": "https://memestand.com/images/fancy-cafe.jpg",
-      "source": "MemeStand",
-      "week_rank": 1,
-      "details_error": "could not convert string to float: '87.2.'"
-    },
-    {
-      "slug": "anakin-skywalker-gen-z-male-rage",
-      "title": "Anakin Skywalker Becomes the Face of Gen Z Male Rage",
-      "period": "This week",
-      "rank": 1,
-      "platform": "TikTok",
-      "creator": "leehoustonx",
-      "original_url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-      "explainer_url": "https://memestand.com/meme/anakin-skywalker-gen-z-male-rage/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-          "label": "@leehoustonx"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/DesIK5_S-7A/",
-          "label": "@seiyaposting"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/De00ijxjhPR/",
-          "label": "@kleinhila"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@kavithageorge/video/7703044626931895583",
-          "label": "@kavithageorge"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@larpniverse/video/7707635922652630285",
-          "label": "@larpniverse"
-        }
-      ],
-      "summary": "Star Wars prequel memes that cast Anakin Skywalker as a stand-in for frustrated young men. Scenes of Anakin arguing with the Jedi Council or Obi-Wan are captioned with complaints about debt, dating, jobs and AI, framing his fall to the Dark Side as generational burnout. Some posts are sincere and some are ironic, and people use it from every political angle.",
-      "why_trending": "First seen on MemeStand November 1, 2026 . Peak rank: #4 this week ( Nov 4, 2026 ); #5 this month ( Nov 4, 2026 ).",
-      "stage": "Peaking",
-      "first_seen": "November 1, 2026",
-      "momentum_score": null,
-      "image": "https://memestand.com/images/fancy-cafe.jpg",
-      "source": "MemeStand",
-      "week_rank": 1,
-      "details_error": "could not convert string to float: '85.7.'"
-    },
-    {
-      "slug": "kangaroo-dad-jacked",
-      "title": "'The Dad???': a Kangaroo Mom and Wobbly Joey, Then the Camera Pans to a Dad Built Like a Bodybuilder",
-      "period": "This week",
-      "rank": 1,
-      "platform": "TikTok",
-      "creator": "leehoustonx",
-      "original_url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-      "explainer_url": "https://memestand.com/meme/kangaroo-dad-jacked/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-          "label": "@leehoustonx"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/DesIK5_S-7A/",
-          "label": "@seiyaposting"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/De00ijxjhPR/",
-          "label": "@kleinhila"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@kavithageorge/video/7703044626931895583",
-          "label": "@kavithageorge"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@larpniverse/video/7707635922652630285",
-          "label": "@larpniverse"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "A wildlife clip that starts with a kangaroo mother and her clumsy joey, then reveals the father: a very muscular male kangaroo. The joke is the reveal itself, and people quote it with variations of 'THE DAD???' as the punchline.",
-      "why_trending": "First seen on MemeStand November 19, 2026 . Peak rank: #1 today ( Nov 19, 2026 ); #9 this week ( Nov 19, 2026 ).",
-      "stage": "Peaking",
-      "first_seen": "November 19, 2026",
-      "momentum_score": 80.0,
-      "image": "https://memestand.com/images/fancy-cafe.jpg",
-      "source": "MemeStand",
-      "week_rank": 1
-    },
-    {
-      "slug": "copy-gif-orange-cat",
-      "title": "Orange 'Karate Cat' Gif Floods X as Users Discover They Can Copy Gifs",
-      "period": "This week",
-      "rank": 1,
-      "platform": "TikTok",
-      "creator": "leehoustonx",
-      "original_url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-      "explainer_url": "https://memestand.com/meme/copy-gif-orange-cat/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@leehoustonx/video/7703227788160961806",
-          "label": "@leehoustonx"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/DesIK5_S-7A/",
-          "label": "@seiyaposting"
-        },
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/p/De00ijxjhPR/",
-          "label": "@kleinhila"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@kavithageorge/video/7703044626931895583",
-          "label": "@kavithageorge"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@larpniverse/video/7707635922652630285",
-          "label": "@larpniverse"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq/video/7706695220351536398",
-          "label": "TikTok"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "A short looping GIF shows an orange-and-white cat standing on its hind legs on a wet street at night, throwing its front paws around like it is boxing. It took off when people on X realized they could copy a GIF from someone else's post and reuse it, so the same cat suddenly turned up everywhere with captions like \"I didn't know you could copy GIFs.\" People ",
-      "why_trending": "First seen on MemeStand November 10, 2026 . Peak rank: #2 today ( Nov 10, 2026 ); #7 this week ( Nov 10, 2026 ); #9 this month ( Nov 10, 2026 ).",
-      "stage": "Peaking",
-      "first_seen": "November 10, 2026",
-      "momentum_score": 80.0,
-      "image": "https://memestand.com/images/fancy-cafe.jpg",
+      "image": "",
       "source": "MemeStand",
       "week_rank": 1
     },
@@ -740,8 +344,8 @@
       "why_trending": "First seen on MemeStand November 4, 2026 . Peak rank: #2 today ( Nov 4, 2026 ); #2 this week ( Nov 5, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 4, 2026",
-      "momentum_score": 89.0,
-      "image": "https://memestand.com/images/frutiger-aero-yams.jpg",
+      "momentum_score": null,
+      "image": "",
       "source": "MemeStand",
       "week_rank": 2
     },
@@ -759,17 +363,31 @@
           "platform": "Instagram",
           "url": "https://www.instagram.com/p/De00ijxjhPR/",
           "label": "@kleinhila"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@gmcnews/video/7701593523144936718",
+          "label": "TikTok / @gmcnews"
+        },
+        {
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/watch?v=YhHhcVsWg0g",
+          "label": "YouTube / Scroll Deep"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
         }
       ],
-      "summary": "A wave of reaction memes about H3 Podcast co-host Ethan Klein after his wife, Hila Klein, publicly accused him of having an affair. Much of the humor plays on his long-running image as a devoted \"wife guy,\" and a spin-off called \"Kleinification\" uses AI to paste him into unrelated clips. These are online reactions to allegations, not statements of fact about anyone involved.",
+      "summary": "A wave of reaction memes about H3 Podcast co-host Ethan Klein after his wife, Hila Klein, publicly accused him of having an affair. Much of the humor plays on his long-running image as a devoted \"wife guy,\" and a spin-off called \"Kleinification\" uses AI to paste him into unrelated clips. These are online reactions to allegations, not statements of fact about",
       "why_trending": "First seen on MemeStand November 1, 2026 . Peak rank: #1 this week ( Nov 1, 2026 ); #2 this month ( Nov 1, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 1, 2026",
       "momentum_score": null,
-      "image": "https://memestand.com/images/ethan-klein.jpg",
+      "image": "",
       "source": "MemeStand",
-      "week_rank": 4,
-      "details_error": "could not convert string to float: '87.5.'"
+      "week_rank": 4
     },
     {
       "slug": "bicep-heart-trend",
@@ -785,17 +403,31 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@kavithageorge/video/7703044626931895583",
           "label": "@kavithageorge"
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/p/DfVPTdPhp14/",
+          "label": "@jennifer_jinn on Instagram"
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/reel/DfRcxJwylw6/",
+          "label": "Instagram / @baldbangbaddie"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
         }
       ],
-      "summary": "A pose trend where someone flexes one bicep, lets the fingertips of that hand rest on the forearm, and fills the gap with the other hand curved into a C, so the arm and hands form a heart. It works as a flex and a cute gesture at the same time, which is the whole appeal. People post their own attempts, tutorials, couple versions and joke takes on how lopsided their hearts come out, and fans make edits of celebrities and characters doing",
+      "summary": "A pose trend where someone flexes one bicep, lets the fingertips of that hand rest on the forearm, and fills the gap with the other hand curved into a C, so the arm and hands form a heart. It works as a flex and a cute gesture at the same time, which is the whole appeal. People post their own attempts, tutorials, couple versions and joke takes on how lopside",
       "why_trending": "First seen on MemeStand November 13, 2026 . Peak rank: #6 this week ( Nov 13, 2026 ); #7 this month ( Nov 13, 2026 ).",
       "stage": "Peaking",
       "first_seen": "November 13, 2026",
       "momentum_score": null,
-      "image": "https://memestand.com/images/bicep-heart-trend.jpg",
+      "image": "",
       "source": "MemeStand",
-      "week_rank": 7,
-      "details_error": "could not convert string to float: '83.9.'"
+      "week_rank": 7
     },
     {
       "slug": "huss-huss-huss-in-this-town",
@@ -811,6 +443,31 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@larpniverse/video/7707635922652630285",
           "label": "@larpniverse"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq/video/7713055300361653517",
+          "label": "TikTok"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@djfunkyehh/video/7708300332509449493",
+          "label": "@djfunkyehh remix on TikTok"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@the_devonmaid/video/7708927294848371990",
+          "label": "TikTok / @the_devonmaid (lip dub)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@balleronibolonga/video/7710122362405932301",
+          "label": "TikTok / @balleronibolonga ('In this town' remake, 7.0M views)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
         }
       ],
       "summary": "A Roblox animation in which a blocky character explains that everybody in his town goes out partying except him, while he stays home dribbling a basketball and puffing \"huss, huss, huss.\" The audio became a lip-dub and remix sound: people use it to show themselves practicing a hobby while everyone else is out.",
@@ -818,14 +475,13 @@
       "stage": "Peaking",
       "first_seen": "November 20, 2026",
       "momentum_score": null,
-      "image": "https://memestand.com/images/huss-huss-huss-in-this-town.jpg",
+      "image": "",
       "source": "MemeStand",
-      "week_rank": 8,
-      "details_error": "could not convert string to float: '82.1.'"
+      "week_rank": 8
     }
   ],
   "new_rising": [],
-  "record_count": 10,
+  "record_count": 5,
   "method": "Headlines, ranks, status labels and short descriptions are sourced from MemeStand's public editorial reports, which link to checked original posts and explainers. Only items whose credited primary platform is TikTok, Instagram or YouTube are included. MemeStand is an independent cross-platform source, not a complete feed from any social platform.",
   "disclaimer": "Meme Radar is re-publishing only short, attributed excerpts with links to MemeStand and the credited original post. Rankings and stages are MemeStand's editorial signals, not ChatGPT's own platform-wide measurements. Coverage is limited to the items that its editors publish."
 }
