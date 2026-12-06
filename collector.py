@@ -1,362 +1,417 @@
+import html
 import json
-import math
 import re
 import time
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 from curl_cffi import requests
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 LATEST_FILE = DATA_DIR / "latest.json"
-HISTORY_FILE = DATA_DIR / "tiktok_history.json"
-
-BASE = "https://ads.us.tiktok.com/CreativeOne/Report"
-HEADERS = {
-    "Origin": "https://ads.tiktok.com",
-    "Referer": "https://ads.tiktok.com/",
-    "agw-js-conv": "str",
-    "Accept": "application/json, text/plain, */*",
-}
+HISTORY_FILE = DATA_DIR / "shortform_history.json"
 TIMEOUT = 25
-PAUSE_SECONDS = 2.0
+MAX_SNAPSHOTS = 120
 
-# Public Creative Center category IDs observed in its logged-out trend page.
-CATEGORIES = [
-    ("All categories", ""),
-    ("Beauty & Care", "11002"),
-    ("Fashion", "11003"),
-    ("Food & Beverage", "11010"),
-    ("Lifestyle & Leisure", "11013"),
-    ("Technology & Finance", "11015"),
+TIKTOK_TOPICS = [
+    "meme", "memes", "brainrot", "shitpost", "reaction meme",
+    "italian brainrot", "six seven meme", "tung tung tung sahur",
+    "viral meme format",
 ]
-SORTS = [
-    (1, "Views"),
-    (2, "Engagement rate"),
-    (3, "Six-second views"),
-]
-COMMON_TAGS = {
-    "fyp", "foryou", "foryoupage", "viral", "trending", "tiktok",
-    "tiktokviral", "explore", "explorepage", "trend", "video",
-    "follow", "like", "funny", "comedy", "entertainment",
+STOP_TAGS = {
+    "fyp", "foryou", "foryoupage", "viral", "trending", "trend",
+    "tiktok", "reels", "instagram", "explore", "explorepage",
+    "follow", "like", "funny", "comedy", "video", "memes", "meme",
 }
+AD_TAGS = {"ad", "sponsored", "paid", "partner", "partnership", "affiliate", "brandpartner"}
+AD_TEXT = re.compile(
+    r"(?i)(paid partnership|sponsored (?:by|post)|partnered with|"
+    r"\buse (?:my )?(?:code|link)\b|promo(?:tion)? code|discount code|"
+    r"affiliate link|brand ambassador|#ad\b|#sponsored\b|#paidpartnership\b)"
+)
 
 
-def iso_now():
+def now_iso():
     return datetime.now(timezone.utc).isoformat()
 
 
-def normalize_key(key):
-    return re.sub(r"[^a-z0-9]", "", str(key).lower())
-
-
-def deep_get(obj, aliases, default=None):
-    wanted = {normalize_key(x) for x in aliases}
-    if isinstance(obj, dict):
-        for key, value in obj.items():
-            if normalize_key(key) in wanted and value not in (None, ""):
-                return value
-        for value in obj.values():
-            found = deep_get(value, aliases, None)
-            if found not in (None, ""):
-                return found
-    elif isinstance(obj, list):
-        for value in obj:
-            found = deep_get(value, aliases, None)
-            if found not in (None, ""):
-                return found
-    return default
-
-
-def number(value):
-    if isinstance(value, dict):
-        value = value.get("value", value.get("count", value.get("text", 0)))
-    if isinstance(value, (int, float)):
-        return float(value)
-    text = str(value or "").strip().replace(",", "")
-    match = re.match(r"^([\d.]+)\s*([KMB])?$", text, re.I)
-    if not match:
-        return 0.0
-    multiplier = {"K": 1_000, "M": 1_000_000, "B": 1_000_000_000}.get((match.group(2) or "").upper(), 1)
-    return float(match.group(1)) * multiplier
-
-
-def as_list(value):
-    if value is None:
-        return []
-    if isinstance(value, list):
-        return value
-    if isinstance(value, dict):
-        return list(value.values())
-    return [value]
+def make_session():
+    session = requests.Session(impersonate="chrome124")
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache",
+    })
+    return session
 
 
 def clean_text(value):
-    if isinstance(value, list):
-        value = " ".join(str(x) for x in value)
+    value = html.unescape(str(value or ""))
+    value = re.sub(r"<[^>]+>", " ", value)
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def safe_url(value):
+    value = clean_text(value)
+    return value if value.startswith(("https://", "http://")) else ""
+
+
+def json_from_html(page):
+    results = []
+    patterns = [
+        r'<script[^>]+id=["\']__UNIVERSAL_DATA_FOR_REHYDRATION__["\'][^>]*>(.*?)</script>',
+        r'<script[^>]+id=["\']SIGI_STATE["\'][^>]*>(.*?)</script>',
+        r'<script[^>]+type=["\']application/json["\'][^>]*>(.*?)</script>',
+        r'window\.__INITIAL_STATE__\s*=\s*(\{.*?\})\s*;?\s*</script>',
+    ]
+    for pattern in patterns:
+        for match in re.finditer(pattern, page, re.I | re.S):
+            raw = match.group(1).strip()
+            try:
+                results.append(json.loads(raw))
+            except Exception:
+                continue
+    return results
+
+
+def walk_dicts(value):
     if isinstance(value, dict):
-        value = value.get("name", value.get("title", value.get("text", "")))
-    return re.sub(r"\s+", " ", str(value or "")).strip()
+        yield value
+        for child in value.values():
+            yield from walk_dicts(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from walk_dicts(child)
 
 
-def parse_video(item, category, sort_name, week_end):
-    info = deep_get(item, ["itemInfo"], {}) or {}
-    author = deep_get(item, ["itemAuthorInfo"], {}) or {}
-    metrics = deep_get(item, ["itemMetrics"], {}) or {}
+def deep_value(obj, keys, default=None):
+    wanted = {re.sub(r"[^a-z0-9]", "", k.lower()) for k in keys}
+    for node in walk_dicts(obj):
+        for key, value in node.items():
+            normalized = re.sub(r"[^a-z0-9]", "", str(key).lower())
+            if normalized in wanted and value not in (None, ""):
+                return value
+    return default
 
-    video_id = clean_text(deep_get(info, ["itemID", "videoID", "id"], deep_get(item, ["itemID", "videoID", "id"], "")))
-    handle = clean_text(deep_get(author, ["handlerName", "username", "uniqueId", "authorUsername"], ""))
+
+def media_url(obj, keys):
+    value = deep_value(obj, keys, "")
+    if isinstance(value, dict):
+        value = deep_value(value, ["url", "src", "uri"], "")
+    if isinstance(value, list):
+        value = value[0] if value else ""
+        if isinstance(value, dict):
+            value = deep_value(value, ["url", "src", "uri"], "")
+    return safe_url(value)
+
+
+def extract_hashtags(caption, extra=None):
+    tags = set(x.lower() for x in re.findall(r"(?<!\w)#([A-Za-z0-9_]{2,50})", caption or ""))
+    for item in (extra or []):
+        if isinstance(item, dict):
+            item = item.get("hashtagName", item.get("name", item.get("title", "")))
+        tag = clean_text(item).lstrip("#").lower()
+        if re.fullmatch(r"[a-z0-9_]{2,50}", tag):
+            tags.add(tag)
+    return sorted(tags)
+
+
+def is_promotional(caption, tags, flags=False):
+    if flags:
+        return True
+    tag_set = set(tags)
+    if tag_set & AD_TAGS or any(any(x in tag for x in ("partner", "sponsor", "affiliate", "paid")) for tag in tag_set):
+        return True
+    if AD_TEXT.search(caption or ""):
+        return True
+    return False
+
+
+def tiktok_post(item, topic):
+    video_id = str(item.get("id") or item.get("itemId") or "")
+    author = item.get("author") or {}
+    if isinstance(author, str):
+        handle = author
+    else:
+        handle = author.get("uniqueId") or author.get("username") or author.get("nickname") or ""
     if not video_id:
         return None
-
-    title = clean_text(deep_get(info, ["title", "description", "desc", "caption", "text"], deep_get(item, ["title", "description", "caption"], "")))
-    supplied_url = clean_text(deep_get(info, ["shareURL", "shareUrl", "videoPageUrl", "webVideoUrl"], deep_get(item, ["shareURL", "shareUrl", "videoPageUrl", "webVideoUrl"], "")))
-    video_url = supplied_url if supplied_url.startswith("http") and "tiktok.com" in supplied_url else ""
-    if not video_url and handle:
-        video_url = f"https://www.tiktok.com/@{handle}/video/{video_id}"
-
-    cover = deep_get(info, ["coverUrl", "coverURL", "cover", "coverImage", "thumbnailURL", "videoCoverUrl"], deep_get(item, ["coverUrl", "coverURL", "coverImage", "thumbnailURL"], ""))
-    if isinstance(cover, dict):
-        cover = deep_get(cover, ["url", "src", "uri"], "")
-    if isinstance(cover, list):
-        cover = cover[0] if cover else ""
-    cover = clean_text(cover)
-
-    view_count = number(deep_get(metrics, ["videoViews", "views", "weeklyViews", "playCount"], deep_get(item, ["videoViews", "views", "weeklyViews", "playCount"], 0)))
-    organic_views = number(deep_get(metrics, ["organicVideoViews", "organicViews", "organicPlayCount"], deep_get(item, ["organicVideoViews", "organicViews"], 0)))
-    likes = number(deep_get(metrics, ["likes", "likeCount", "diggCount"], 0))
-    comments = number(deep_get(metrics, ["comments", "commentCount"], 0))
-    shares = number(deep_get(metrics, ["shares", "shareCount", "repostCount"], 0))
-    engagement_rate = number(deep_get(metrics, ["engagementRate", "engagement_rate"], 0))
-    if 0 < engagement_rate <= 1:
-        engagement_rate *= 100
-    six_second_rate = number(deep_get(metrics, ["sixSecondViewRate", "sixSecondViewsRate", "sixSecondViewRate"], 0))
-    if 0 < six_second_rate <= 1:
-        six_second_rate *= 100
-
-    followers = number(deep_get(author, ["followerCount", "followers", "fans", "follower"], 0))
-    sound_id = clean_text(deep_get(info, ["musicId", "musicID", "audioId", "soundId"], deep_get(item, ["musicId", "musicID", "audioId"], "")))
-    sound_name = clean_text(deep_get(info, ["musicTitle", "musicName", "audioTitle", "soundTitle"], deep_get(item, ["musicTitle", "musicName", "audioTitle"], "")))
-
-    tags = set(t.lower() for t in re.findall(r"(?<!\w)#([A-Za-z0-9_]{2,40})", title))
-    tag_value = deep_get(info, ["hashtags", "hashTags", "tagList"], deep_get(item, ["hashtags", "hashTags"], []))
-    for raw in as_list(tag_value):
-        if isinstance(raw, dict):
-            raw = deep_get(raw, ["name", "hashtagName", "title"], "")
-        raw = clean_text(raw).lstrip("#").lower()
-        if re.fullmatch(r"[a-z0-9_]{2,40}", raw):
-            tags.add(raw)
-
-    is_ad = deep_get(item, ["isAd", "is_ad", "sponsored"], deep_get(info, ["isAd", "is_ad", "sponsored"], False))
-    if isinstance(is_ad, str):
-        is_ad = is_ad.lower() in {"true", "1", "yes"}
-
+    caption = clean_text(item.get("desc") or item.get("title") or "")
+    text_extra = item.get("textExtra") or []
+    tag_names = []
+    for obj in text_extra:
+        if isinstance(obj, dict) and obj.get("hashtagName"):
+            tag_names.append(obj.get("hashtagName"))
+    tags = extract_hashtags(caption, tag_names)
+    stats = item.get("stats") or item.get("statistics") or {}
+    music = item.get("music") or {}
+    if not isinstance(music, dict):
+        music = {}
+    video = item.get("video") or {}
+    is_ad = bool(item.get("isAd") or item.get("is_ads") or item.get("adLabel"))
+    if is_promotional(caption, tags, is_ad):
+        return None
+    views = int(stats.get("playCount") or stats.get("viewCount") or 0)
+    likes = int(stats.get("diggCount") or stats.get("likeCount") or 0)
+    comments = int(stats.get("commentCount") or stats.get("comments") or 0)
+    shares = int(stats.get("shareCount") or stats.get("shares") or 0)
+    followers = int((item.get("authorStats") or {}).get("followerCount") or 0)
+    sound_id = str(music.get("id") or music.get("musicId") or "")
+    sound_name = clean_text(music.get("title") or music.get("musicName") or "")
+    cover = video.get("cover") or video.get("originCover") or video.get("dynamicCover") or ""
     return {
-        "id": video_id,
-        "title": title or "TikTok video (caption unavailable)",
-        "url": video_url,
-        "cover": cover if cover.startswith("http") else "",
-        "creator": handle or clean_text(deep_get(author, ["nickname", "displayName"], "Creator")),
-        "views": int(view_count),
-        "organic_views": int(organic_views),
-        "likes": int(likes),
-        "comments": int(comments),
-        "shares": int(shares),
-        "engagement_rate": round(engagement_rate, 2),
-        "six_second_rate": round(six_second_rate, 2),
-        "followers": int(followers),
-        "reach_ratio": round(view_count / max(1, followers), 2) if followers else None,
-        "sound_id": sound_id,
-        "sound_name": sound_name or ("Original audio" if sound_id else ""),
-        "hashtags": sorted(tags),
-        "category": category,
-        "sorts": [sort_name],
-        "week_ending": week_end,
-        "is_ad": bool(is_ad),
+        "id": "tt:" + video_id, "platform": "TikTok", "topic": topic,
+        "caption": caption or "Caption unavailable",
+        "url": f"https://www.tiktok.com/@{handle}/video/{video_id}" if handle else f"https://www.tiktok.com/video/{video_id}",
+        "cover": safe_url(cover), "creator": handle or "Creator",
+        "views": views, "likes": likes, "comments": comments, "shares": shares,
+        "followers": followers, "reach_ratio": round(views / max(1, followers), 2) if followers else None,
+        "sound_id": sound_id, "sound_name": sound_name,
+        "hashtags": tags, "created_at": item.get("createTime") or "",
     }
 
 
-def get_response(session, path, params=None):
-    response = session.get(f"{BASE}/{path}", headers=HEADERS, params=params, timeout=TIMEOUT)
-    response.raise_for_status()
-    payload = response.json()
-    if isinstance(payload, dict) and payload.get("code") not in (None, 0, 200):
-        raise RuntimeError(str(payload.get("msg") or payload.get("message") or payload.get("code")))
-    return payload
+def instagram_post(item):
+    shortcode = item.get("shortcode") or item.get("code") or ""
+    if not shortcode:
+        return None
+    caption = ""
+    edges = item.get("edge_media_to_caption", {}).get("edges", [])
+    if edges:
+        caption = edges[0].get("node", {}).get("text", "")
+    caption_obj = item.get("caption")
+    if isinstance(caption_obj, dict):
+        caption = caption_obj.get("text") or caption
+    elif isinstance(caption_obj, str):
+        caption = caption_obj
+    caption = clean_text(caption)
+    owner = item.get("owner") or item.get("user") or {}
+    creator = owner.get("username") or owner.get("full_name") or "Creator"
+    likes = (item.get("edge_media_preview_like") or {}).get("count") or item.get("like_count") or item.get("likes") or 0
+    comments = (item.get("edge_media_to_comment") or {}).get("count") or item.get("comment_count") or 0
+    views = item.get("video_view_count") or item.get("play_count") or item.get("view_count") or 0
+    audio = item.get("clips_music_attribution_info") or item.get("music_metadata") or {}
+    if not isinstance(audio, dict):
+        audio = {}
+    sound_id = str(audio.get("audio_id") or audio.get("music_id") or "")
+    sound_name = clean_text(audio.get("song_name") or audio.get("original_sound_name") or audio.get("artist_name") or "")
+    tags = extract_hashtags(caption)
+    if is_promotional(caption, tags, item.get("is_paid_partnership") is True):
+        return None
+    cover = item.get("display_url") or item.get("thumbnail_src") or ""
+    return {
+        "id": "ig:" + shortcode, "platform": "Instagram Reels", "topic": "Public Reels feed",
+        "caption": caption or "Caption unavailable",
+        "url": f"https://www.instagram.com/reel/{shortcode}/",
+        "cover": safe_url(cover), "creator": creator,
+        "views": int(views or 0), "likes": int(likes or 0), "comments": int(comments or 0),
+        "shares": 0, "followers": 0, "reach_ratio": None,
+        "sound_id": sound_id, "sound_name": sound_name,
+        "hashtags": tags, "created_at": item.get("taken_at_timestamp") or item.get("taken_at") or "",
+    }
 
 
-def read_week_end(payload):
-    value = deep_get(payload, ["lastWeeklyEndTimestamp", "lastWeekEndTimestamp", "weekEndTimestamp"])
-    if value is None:
-        raise RuntimeError("TikTok overview did not include a weekly data timestamp")
-    return str(value)
+def fetch_tiktok(session, topic):
+    url = "https://www.tiktok.com/discover/" + quote(topic.replace(" ", "-"), safe="-")
+    response = session.get(url, timeout=TIMEOUT, allow_redirects=True)
+    if response.status_code != 200:
+        raise RuntimeError(f"HTTP {response.status_code}")
+    page = response.text
+    if len(page) < 5000 or "captcha" in page[:50000].lower() or "verify to continue" in page[:50000].lower():
+        raise RuntimeError("TikTok returned a verification or empty page")
+    roots = json_from_html(page)
+    candidates = {}
+    for root in roots:
+        for node in walk_dicts(root):
+            if node.get("id") and isinstance(node.get("stats"), dict) and isinstance(node.get("video"), dict):
+                parsed = tiktok_post(node, topic)
+                if parsed:
+                    candidates[parsed["id"]] = parsed
+    if not candidates:
+        raise RuntimeError("Page loaded, but no public video records could be parsed")
+    return list(candidates.values()), len(page)
+
+
+def fetch_instagram(session):
+    response = session.get("https://www.instagram.com/reels/", timeout=TIMEOUT, allow_redirects=True,
+                           headers={"Referer": "https://www.instagram.com/"})
+    if response.status_code != 200:
+        raise RuntimeError(f"HTTP {response.status_code}")
+    page = response.text
+    roots = json_from_html(page)
+    candidates = {}
+    for root in roots:
+        for node in walk_dicts(root):
+            if node.get("shortcode") and (
+                "display_url" in node or "video_view_count" in node or "edge_media_to_caption" in node
+            ):
+                parsed = instagram_post(node)
+                if parsed:
+                    candidates[parsed["id"]] = parsed
+    if not candidates:
+        lower = page[:500000].lower()
+        if "login" in lower or "accounts/login" in lower or "log in" in lower:
+            raise RuntimeError("Instagram returned its logged-out login wall, not the Reels feed")
+        raise RuntimeError("Reels page loaded, but no public Reel records could be parsed")
+    return list(candidates.values()), len(page)
 
 
 def load_history():
     try:
         data = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
-        if isinstance(data, dict) and isinstance(data.get("weeks"), dict):
+        if isinstance(data, dict) and isinstance(data.get("snapshots"), list):
             return data
     except Exception:
         pass
-    return {"weeks": {}}
+    return {"snapshots": []}
 
 
-def trend_clusters(videos):
-    audio_groups = defaultdict(list)
-    hashtag_groups = defaultdict(list)
-    for video in videos:
-        if video["sound_id"]:
-            audio_groups[video["sound_id"]].append(video)
-        for tag in video["hashtags"]:
-            if tag not in COMMON_TAGS:
-                hashtag_groups[tag].append(video)
+def apply_view_velocity(posts, history, scanned_at):
+    previous = history.get("snapshots", [])[-1] if history.get("snapshots") else None
+    previous_map = previous.get("videos", {}) if previous else {}
+    current_map = {}
+    now = datetime.fromisoformat(scanned_at)
+    for post in posts:
+        old = previous_map.get(post["id"])
+        rate = None
+        if old:
+            try:
+                then = datetime.fromisoformat(old["at"])
+                hours = max(0.25, (now - then).total_seconds() / 3600)
+                delta = max(0, post["views"] - int(old.get("views", 0)))
+                rate = round(delta / hours)
+            except Exception:
+                rate = None
+        post["views_per_hour"] = rate
+        current_map[post["id"]] = {"views": post["views"], "at": scanned_at}
+    history.setdefault("snapshots", []).append({"at": scanned_at, "videos": current_map})
+    history["snapshots"] = history["snapshots"][-MAX_SNAPSHOTS:]
+    return history
+
+
+def build_clusters(posts):
+    audio = defaultdict(list)
+    tags = defaultdict(list)
+    for post in posts:
+        if post.get("sound_id"):
+            audio[post["platform"] + ":" + post["sound_id"]].append(post)
+        for tag in post.get("hashtags", []):
+            if tag not in STOP_TAGS and tag not in AD_TAGS and not any(x in tag for x in ("partner", "sponsor", "affiliate")):
+                tags[post["platform"] + ":" + tag].append(post)
 
     clusters = []
-    for sound_id, group in audio_groups.items():
-        creators = {v["creator"] for v in group if v["creator"]}
+    for key, group in audio.items():
+        creators = {p["creator"] for p in group if p["creator"]}
         if len(group) >= 2 and len(creators) >= 2:
-            clusters.append({
-                "kind": "Sound",
-                "name": group[0]["sound_name"] or "TikTok sound",
-                "key": sound_id,
-                "posts": len(group),
-                "creators": len(creators),
-                "videos": group[:5],
-            })
-    for tag, group in hashtag_groups.items():
-        creators = {v["creator"] for v in group if v["creator"]}
+            clusters.append({"kind": "Sound", "name": group[0]["sound_name"] or "Repeated sound",
+                             "platform": group[0]["platform"], "key": key, "posts": len(group),
+                             "creators": len(creators), "videos": group[:4]})
+    for key, group in tags.items():
+        creators = {p["creator"] for p in group if p["creator"]}
         if len(group) >= 3 and len(creators) >= 2:
-            clusters.append({
-                "kind": "Hashtag",
-                "name": "#" + tag,
-                "key": tag,
-                "posts": len(group),
-                "creators": len(creators),
-                "videos": group[:5],
-            })
+            tag = key.split(":", 1)[1]
+            clusters.append({"kind": "Hashtag", "name": "#" + tag, "platform": group[0]["platform"],
+                             "key": key, "posts": len(group), "creators": len(creators), "videos": group[:4]})
 
     for cluster in clusters:
-        repetition = min(45, cluster["posts"] * 9)
-        creator_spread = min(30, cluster["creators"] * 7)
-        reach = sum(v["reach_ratio"] or 0 for v in cluster["videos"]) / max(1, len(cluster["videos"]))
-        reach_score = min(25, round(8 * math.log2(1 + reach)))
-        cluster["signal_score"] = min(100, repetition + creator_spread + reach_score)
+        velocity = [p["views_per_hour"] for p in cluster["videos"] if p.get("views_per_hour") is not None]
+        spread_score = min(30, cluster["creators"] * 6)
+        repeat_score = min(40, cluster["posts"] * 8)
+        velocity_score = min(30, round(6 * sum(velocity) ** 0.25)) if velocity and sum(velocity) > 0 else 0
+        cluster["signal_score"] = min(100, spread_score + repeat_score + velocity_score)
         cluster["explanation"] = (
-            f"Found in {cluster['posts']} sampled organic-trend videos from "
-            f"{cluster['creators']} creators. This is a repetition signal, not a prediction."
+            f"Repeated across {cluster['posts']} posts by {cluster['creators']} creators. "
+            "The score combines repetition, creator spread, and observed view growth when available."
         )
-    return sorted(clusters, key=lambda x: (x["signal_score"], x["posts"], x["creators"]), reverse=True)
+    return sorted(clusters, key=lambda c: (c["signal_score"], c["posts"], c["creators"]), reverse=True)
 
 
 def main():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    session = requests.Session(impersonate="chrome124")
-    session.headers.update(HEADERS)
+    session = make_session()
+    posts_by_id = {}
+    sources = []
 
-    overview = get_response(session, "GetTopContentsOverview")
-    week_end = read_week_end(overview)
+    tiktok_ok = 0
+    tiktok_pages = []
+    for topic in TIKTOK_TOPICS:
+        try:
+            posts, page_bytes = fetch_tiktok(session, topic)
+            for post in posts:
+                posts_by_id[post["id"]] = post
+            tiktok_ok += 1
+            tiktok_pages.append({"topic": topic, "ok": True, "posts": len(posts), "page_bytes": page_bytes})
+        except Exception as exc:
+            tiktok_pages.append({"topic": topic, "ok": False, "error": str(exc)[:160]})
+        time.sleep(1.0)
+    tiktok_posts = [p for p in posts_by_id.values() if p["platform"] == "TikTok"]
+    sources.append({
+        "name": "TikTok public topic pages",
+        "status": "ok" if tiktok_ok == len(TIKTOK_TOPICS) else ("partial" if tiktok_ok else "unavailable"),
+        "items": len(tiktok_posts), "pages_ok": tiktok_ok, "pages_total": len(TIKTOK_TOPICS),
+        "details": tiktok_pages,
+        "note": "Public topic-page samples seeded by meme-related phrases; not TikTok's logged-in search or full For You feed.",
+    })
 
-    by_id = {}
-    request_results = []
-    for category, category_id in CATEGORIES:
-        for sort_id, sort_name in SORTS:
-            params = {
-                "countryCode": "US",
-                "contentLabelIDs": category_id,
-                "orderByMetric": sort_id,
-                "organicOnly": "true",
-                "periodDimension": 3,
-                "periodEndTimestamp": week_end,
-                "page": 1,
-                "limit": 20,
-            }
-            try:
-                payload = get_response(session, "CreativeCenterGetTopContentsList", params=params)
-                entity_infos = deep_get(payload, ["entityInfos"], [])
-                items = as_list(entity_infos)
-                added = 0
-                for item in items:
-                    parsed = parse_video(item, category, sort_name, week_end)
-                    if not parsed or parsed["is_ad"]:
-                        continue
-                    key = parsed["id"]
-                    if key in by_id:
-                        existing = by_id[key]
-                        existing["categories"] = sorted(set(existing.get("categories", [existing["category"]])) | {category})
-                        existing["sorts"] = sorted(set(existing["sorts"]) | {sort_name})
-                        for field in ["views", "organic_views", "likes", "comments", "shares", "engagement_rate", "six_second_rate", "followers"]:
-                            existing[field] = max(existing.get(field, 0), parsed.get(field, 0))
-                        if not existing.get("cover") and parsed.get("cover"):
-                            existing["cover"] = parsed["cover"]
-                        if not existing.get("sound_id") and parsed.get("sound_id"):
-                            existing["sound_id"] = parsed["sound_id"]
-                            existing["sound_name"] = parsed.get("sound_name", "")
-                        existing["hashtags"] = sorted(set(existing["hashtags"]) | set(parsed["hashtags"]))
-                    else:
-                        parsed["categories"] = [category]
-                        by_id[key] = parsed
-                    added += 1
-                request_results.append({"category": category, "sort": sort_name, "ok": True, "items": added})
-            except Exception as exc:
-                request_results.append({"category": category, "sort": sort_name, "ok": False, "error": str(exc)[:180]})
-            time.sleep(PAUSE_SECONDS)
+    try:
+        ig_posts, page_bytes = fetch_instagram(session)
+        for post in ig_posts:
+            posts_by_id[post["id"]] = post
+        sources.append({
+            "name": "Instagram public Reels feed",
+            "status": "ok", "items": len(ig_posts), "page_bytes": page_bytes,
+            "note": "Public logged-out Reels page parsed successfully.",
+        })
+    except Exception as exc:
+        sources.append({
+            "name": "Instagram public Reels feed",
+            "status": "unavailable", "items": 0, "error": str(exc)[:220],
+            "note": "Anonymous public Reels page could not be read by this scheduled scanner.",
+        })
 
-    videos = list(by_id.values())
-    videos.sort(key=lambda v: (v["engagement_rate"], v["reach_ratio"] or 0, v["views"]), reverse=True)
-    clusters = trend_clusters(videos)
+    posts = list(posts_by_id.values())
+    scanned_at = now_iso()
+    history = apply_view_velocity(posts, load_history(), scanned_at)
+    for post in posts:
+        engagement = post["likes"] + post["comments"] + post["shares"]
+        post["engagement_rate"] = round(100 * engagement / max(1, post["views"]), 2) if post["views"] else None
+    posts.sort(key=lambda p: (
+        p.get("views_per_hour") or 0,
+        p.get("engagement_rate") or 0,
+        p["views"],
+    ), reverse=True)
+    clusters = build_clusters(posts)
 
-    # Compare snapshots only when TikTok advances to a new weekly data window.
-    history = load_history()
-    prior_week = history["weeks"].get(week_end)
-    if prior_week is None:
-        history["weeks"][week_end] = {
-            "captured_at": iso_now(),
-            "video_ids": [v["id"] for v in videos],
-            "clusters": [{"kind": c["kind"], "key": c["key"], "posts": c["posts"], "creators": c["creators"]} for c in clusters],
-        }
-    history["weeks"] = dict(list(history["weeks"].items())[-12:])
-    HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    ok_count = sum(1 for r in request_results if r["ok"])
+    source_status = {s["name"]: s["status"] for s in sources}
     latest = {
-        "schema_version": 3,
-        "updated_at": iso_now(),
-        "platform": "TikTok",
-        "country": "US",
-        "data_window": week_end,
-        "source": {
-            "name": "TikTok Creative Center — public organic trending videos",
-            "url": "https://ads.tiktok.com/creative/creativeCenter/trends",
-            "status": "ok" if ok_count == len(request_results) else ("partial" if ok_count else "unavailable"),
-            "requests_ok": ok_count,
-            "requests_total": len(request_results),
-            "request_results": request_results,
-            "note": "Logged-out public Creative Center sample. Coverage is limited; it is not the full TikTok feed.",
-        },
-        "videos": videos[:80],
-        "clusters": clusters[:30],
-        "record_count": len(videos),
-        "history_weeks": len(history["weeks"]),
-        "instagram": {
-            "status": "not_connected",
-            "note": "No reliable global public Reels trend feed is available to this no-login, no-key collector. Not represented as monitored.",
-        },
-        "youtube": {
-            "status": "not_in_scope",
-            "note": "Omitted by design: short-form meme discovery is the priority.",
-        },
-        "disclaimer": "TikTok Creative Center's logged-out organic trend sample, US only. These are ranked public videos and repeated sound/hashtag signals, not a complete For You feed or a guarantee of meme virality. Creative Center categories are not meme labels.",
+        "schema_version": 4,
+        "updated_at": scanned_at,
+        "sources": sources,
+        "videos": posts[:100],
+        "clusters": clusters[:40],
+        "record_count": len(posts),
+        "history_snapshots": len(history["snapshots"]),
+        "platform_status": source_status,
+        "disclaimer": (
+            "Only public short-form posts successfully read by the scheduled scanner are shown. "
+            "Topic-page results are samples, not a full personalized feed. Repeated sounds and hashtags "
+            "are clues; a popular clip is not automatically a meme. Paid/sponsored posts marked in captions "
+            "are filtered, but disclosure detection is imperfect."
+        ),
     }
     LATEST_FILE.write_text(json.dumps(latest, ensure_ascii=False, indent=2), encoding="utf-8")
+    HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps({
-        "videos": len(videos),
+        "tiktok_pages_ok": tiktok_ok,
+        "tiktok_posts": len(tiktok_posts),
+        "instagram_posts": source_status.get("Instagram public Reels feed"),
+        "total_posts": len(posts),
         "clusters": len(clusters),
-        "week_end": week_end,
-        "requests_ok": ok_count,
-        "requests_total": len(request_results),
     }, ensure_ascii=False))
 
 
