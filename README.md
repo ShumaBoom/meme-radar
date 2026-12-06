@@ -1,28 +1,29 @@
 # Meme Radar
 
-Meme Radar is a public-data prototype focused on **meme posts and recognizable meme formats**, not generic trending keywords.
+Meme Radar is a short-form trend discovery dashboard. This build focuses on real organic videos and repeated sounds/hashtags rather than generic news headlines.
 
-## What changed in v2
-- The collector no longer turns Google Trends or Hacker News headlines into meme candidates.
-- It reads posts from meme-focused Reddit communities, meme-related Bluesky searches, and meme-tagged/media-bearing Mastodon trend posts when those public endpoints allow access.
-- Post previews, post links, community context, and visible engagement are shown as evidence. It does not treat a post title alone as proof that something is a meme.
-- It recognizes a small set of recurring formats (for example, POV, “me when…”, starter pack, and expectation-vs-reality) rather than grouping the first three words of unrelated posts.
-- `data/history.json` stores scan snapshots. Early-momentum rankings are withheld until there are enough snapshots to compare observed activity.
-- Platform coverage distinguishes automated sources from manual discovery links. TikTok Creative Center, YouTube Shorts, and Instagram Reels are **not counted as automatically scanned**, because reliable global unauthenticated trend feeds are not exposed to this GitHub Actions collector.
+## Current automatic source
 
-## Setup
+- **TikTok Creative Center (US, logged-out public sample):** retrieves organic trending videos from the publicly exposed Creative Center page data. It requests the all-category list plus five category views, ranked by views, engagement rate, and six-second views.
+- Video cards show the original clip, its cover when available, caption, creator, view and engagement metrics, and any detected sound/hashtags.
+- Repeated sound IDs and hashtags are grouped only when they appear across multiple sampled videos and creators. The resulting score is a discovery signal, not a prediction of virality.
+
+## Honest limitations
+
+- TikTok does not publish a documented public Creative Center API. The collector uses an undocumented endpoint used by the logged-out Creative Center page. TikTok can change or block it at any time.
+- Logged-out access is limited. Current field testing reported four videos per request, and US-only results for the video ranking. The collector therefore uses a limited US sample, not the full For You feed or worldwide TikTok.
+- The Creative Center ranking is weekly. The workflow runs once daily to store snapshots without repeatedly requesting the same weekly list every 15 minutes.
+- The collector requests organic-only results and discards results explicitly marked as ads. This is intended to avoid ad-heavy results, but it cannot guarantee every returned post is organically popular.
+- **Instagram Reels is not automatically monitored** in this no-login/no-key build. There is no dependable global public Reels trending feed accessible to this collector. It is not represented as scanned.
+- YouTube is omitted because this project prioritizes short-form meme discovery rather than general video trends.
+- A popular short video is not necessarily a meme. Repeated audio/hashtags are clues; the collector does not yet perform full visual or audio understanding of each video.
+
+## Run and publish
+
 1. Open **Actions** and enable workflows if GitHub asks.
-2. Select **Meme Radar scan** → **Run workflow** for the first scan.
-3. Open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then Save.
-4. Dashboard URL: https://shumaboom.github.io/meme-radar/
+2. The collector runs automatically once daily and when relevant code files are pushed.
+3. Open **Settings → Pages** and use **Deploy from a branch**, branch main, folder /(root).
+4. Dashboard: https://shumaboom.github.io/meme-radar/
 
-GitHub Actions schedules scans every 15 minutes (GitHub can delay scheduled runs). No API keys are required for the currently automated public sources.
+No user API key, login, or local server is required for the current TikTok source.
 
-## Coverage and limitations
-- **Automated when accessible:** meme-focused Reddit communities, Bluesky meme-related public search, Mastodon meme-tagged/trending posts.
-- **Manual discovery links:** TikTok Creative Center, YouTube Shorts, Instagram Reels.
-- Some automated endpoints can return 403/429 errors or change without notice. Source status is shown in the dashboard; failed sources are not represented as successful coverage.
-- The current format detector is intentionally conservative and recognizes only a limited set of text patterns and tags. It cannot reliably understand every image, video, sound, or visual joke. The dashboard therefore shows actual post previews and source links for human inspection.
-- Popularity is based only on visible engagement and collected posts. Early momentum requires repeated history snapshots. Neither score represents total platform views or guarantees future virality.
-
-No Roblox competitor analysis is performed.
