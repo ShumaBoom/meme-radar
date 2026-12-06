@@ -1,84 +1,89 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meme Radar — Short-form signals</title>
+<title>Meme Radar — TikTok & Reels</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080d17;--panel:#111b2b;--line:#263650;--text:#eef4ff;--muted:#93a3bd;--cyan:#6de3e3;--violet:#ab91ff;--green:#6ed6a3;--amber:#edc775;--red:#ff9292}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% -8%,#1e3653 0,transparent 34%),radial-gradient(ellipse at 90% 10%,#2c1e45 0,transparent 30%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
-a{color:inherit}.shell{max-width:1250px;margin:auto;padding:28px 24px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:40px}.brand{display:flex;align-items:center;gap:12px;font:700 19px 'Space Grotesk';letter-spacing:.5px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#09111e;font-size:23px}.status{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:9px 13px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}
-.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:10px}h1{font:700 clamp(34px,5vw,53px)/1.04 'Space Grotesk';letter-spacing:-2px;margin:0 0 12px}.sub{max-width:720px;color:var(--muted);line-height:1.6;margin:0;font-size:14px}.refresh{white-space:nowrap;text-decoration:none;background:#182740;border:1px solid #3b5277;border-radius:10px;padding:11px 14px;font-size:12px;font-weight:600;color:#dce9ff}.refresh:hover{border-color:var(--cyan)}
-.notice{border:1px solid #38506f;background:#111f31;border-radius:14px;padding:14px 17px;color:#c6d3e5;font-size:12px;line-height:1.65;margin:24px 0 17px}.notice strong{color:var(--cyan)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:18px 0 28px}.stat{background:linear-gradient(145deg,#152238,#101827);border:1px solid var(--line);border-radius:14px;padding:15px 17px;min-height:90px}.stat label{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:1.1px}.stat strong{display:block;font:600 25px 'Space Grotesk';margin-top:9px}
+:root{color-scheme:dark;--bg:#090d17;--panel:#121d2e;--line:#283851;--text:#eff4fd;--muted:#98a8c0;--cyan:#70e5e3;--purple:#b49aff;--green:#70d9a4;--amber:#f1c878;--red:#ff9494}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% -8%,#1d3654 0,transparent 34%),radial-gradient(ellipse at 90% 10%,#2b1e42 0,transparent 30%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}a{color:inherit}.shell{max-width:1260px;margin:auto;padding:28px 24px 68px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:37px}.brand{display:flex;align-items:center;gap:12px;font:700 19px 'Space Grotesk';letter-spacing:.5px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;color:#09111e;font-size:23px}.status{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:9px 13px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:10px}h1{font:700 clamp(34px,5vw,53px)/1.04 'Space Grotesk';letter-spacing:-2px;margin:0 0 12px}.sub{max-width:760px;color:var(--muted);line-height:1.6;margin:0;font-size:14px}.refresh{white-space:nowrap;text-decoration:none;background:#182740;border:1px solid #3b5277;border-radius:10px;padding:11px 14px;font-size:12px;font-weight:600;color:#dce9ff}.refresh:hover{border-color:var(--cyan)}
+.notice{border:1px solid #38506f;background:#111f31;border-radius:14px;padding:14px 17px;color:#c6d3e5;font-size:12px;line-height:1.65;margin:23px 0 17px}.notice strong{color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:18px 0 29px}.stat{background:linear-gradient(145deg,#152238,#101827);border:1px solid var(--line);border-radius:14px;padding:15px 17px;min-height:90px}.stat label{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:1.1px}.stat strong{display:block;font:600 25px 'Space Grotesk';margin-top:9px}
 .section{margin-top:34px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:13px}.section-head h2{font:600 20px 'Space Grotesk';margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.tiny{font-size:10px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.signal,.platform,.clip{background:linear-gradient(145deg,#141f31,#101827);border:1px solid var(--line);border-radius:15px;overflow:hidden}.signal{padding:16px}.signal-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.signal h3{font:600 17px 'Space Grotesk';margin:0 0 7px}.badge{display:inline-block;font-size:9px;letter-spacing:.6px;text-transform:uppercase;padding:5px 8px;border:1px solid #3a4b66;border-radius:30px;color:#c5d4e8;background:#1a2a41}.score{font:700 24px 'Space Grotesk';color:var(--cyan)}.signal-desc{font-size:12px;line-height:1.55;color:#c7d3e4;margin:12px 0}.signal-meta{font-size:10px;color:var(--muted)}.examples{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}.example{width:74px;text-decoration:none}.example img{width:74px;height:66px;object-fit:cover;border-radius:8px;background:#0a1220;border:1px solid #30415e}.example span{display:block;font-size:9px;color:var(--cyan);margin-top:4px}
-.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.clip{display:flex;flex-direction:column}.cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0a1220;border-bottom:1px solid var(--line)}.cover-placeholder{aspect-ratio:16/10;display:grid;place-items:center;background:#111e31;color:#7185a6;font:600 11px 'Space Grotesk'}.clip-body{padding:13px;display:flex;flex-direction:column;flex:1}.caption{font-size:12px;line-height:1.55;color:#e6edf8;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;min-height:76px}.creator{font-size:10px;color:var(--muted);margin-top:9px}.category{font-size:9px;color:#aebed5;margin-top:7px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:12px}.metric{border:1px solid #2a3c57;border-radius:8px;padding:7px}.metric b{display:block;font:600 13px 'Space Grotesk'}.metric span{font-size:8px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}.sound{font-size:10px;color:#c7bafa;margin-top:9px;min-height:14px}.watch{display:block;text-align:center;margin-top:auto;padding:9px 10px;text-decoration:none;background:#1c2c46;border:1px solid #354d70;border-radius:9px;color:var(--cyan);font-size:10px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.signal,.platform,.clip{background:linear-gradient(145deg,#141f31,#101827);border:1px solid var(--line);border-radius:15px;overflow:hidden}.signal{padding:16px}.signal-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.signal h3{font:600 17px 'Space Grotesk';margin:9px 0 7px}.badge{display:inline-block;font-size:9px;letter-spacing:.6px;text-transform:uppercase;padding:5px 8px;border:1px solid #3a4b66;border-radius:30px;color:#c5d4e8;background:#1a2a41}.score{font:700 24px 'Space Grotesk';color:var(--cyan)}.signal-desc{font-size:12px;line-height:1.55;color:#c7d3e4;margin:10px 0}.signal-meta{font-size:10px;color:var(--muted)}.examples{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}.example{width:74px;text-decoration:none}.example img{width:74px;height:66px;object-fit:cover;border-radius:8px;background:#0a1220;border:1px solid #30415e}.example span{display:block;font-size:9px;color:var(--cyan);margin-top:4px}
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.clip{display:flex;flex-direction:column}.cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0a1220;border-bottom:1px solid var(--line)}.cover-placeholder{aspect-ratio:16/10;display:grid;place-items:center;background:#111e31;color:#7185a6;font:600 11px 'Space Grotesk'}.clip-body{padding:13px;display:flex;flex-direction:column;flex:1}.caption{font-size:12px;line-height:1.55;color:#e6edf8;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;min-height:76px}.creator{font-size:10px;color:var(--muted);margin-top:9px}.platform-name{font-size:9px;color:#aebed5;margin-top:7px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:12px}.metric{border:1px solid #2a3c57;border-radius:8px;padding:7px}.metric b{display:block;font:600 13px 'Space Grotesk'}.metric span{font-size:8px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}.sound{font-size:10px;color:#c7bafa;margin-top:9px;min-height:14px}.watch{display:block;text-align:center;margin-top:auto;padding:9px 10px;text-decoration:none;background:#1c2c46;border:1px solid #354d70;border-radius:9px;color:var(--cyan);font-size:10px;font-weight:700}
 .platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.platform{padding:15px}.platform h3{font-size:12px;margin:0 0 8px}.platform p{font-size:11px;line-height:1.55;color:var(--muted);margin:0}.state{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-left:8px}.ok{color:var(--green)}.limited{color:var(--amber)}.blocked{color:var(--red)}
 .empty{border:1px dashed #34445e;border-radius:14px;padding:25px;text-align:center;font-size:12px;color:var(--muted);line-height:1.6}.foot{font-size:10px;line-height:1.7;color:#7e8da5;margin-top:28px}.loading{padding:22px;color:var(--muted);text-align:center}
 @media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.clips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.shell{padding:19px 13px 48px}.top{margin-bottom:27px}.hero{align-items:start;flex-direction:column}.stats{gap:8px}.stat{padding:12px}.grid,.clips,.platforms{grid-template-columns:1fr}.section{margin-top:29px}}
 </style></head>
 <body><main class="shell">
-<header class="top"><div class="brand"><div class="logo">⌁</div>MEME RADAR</div><div class="status"><span class="dot"></span><span id="status">Connecting to TikTok…</span></div></header>
-<section class="hero"><div><div class="eyebrow">Short-form culture tracker</div><h1>Catch the format before it spreads.</h1><p class="sub">Organic short-form videos, repeated sounds, and hashtags from TikTok Creative Center. The dashboard shows source evidence instead of turning unrelated headlines into pretend memes.</p></div><a class="refresh" href="#" onclick="location.href='?refresh='+Date.now();return false">↻ Refresh data</a></section>
-<div class="notice"><strong>Coverage, honestly:</strong> This version uses TikTok's public, logged-out Creative Center sample. It is US-only and limited, not the full For You feed. Instagram Reels is not being scanned because there is no dependable global public trend feed available to this no-login/no-key collector. YouTube is deliberately excluded because short-form meme discovery is the priority.</div>
+<header class="top"><div class="brand"><div class="logo">⌁</div>MEME RADAR</div><div class="status"><span class="dot"></span><span id="status">Connecting to short-form feeds…</span></div></header>
+<section class="hero"><div><div class="eyebrow">Short-form culture tracker</div><h1>Catch the format before it spreads.</h1><p class="sub">Public TikTok topic pages and Instagram's logged-out Reels feed. We show actual clips, repeated sounds, hashtags, and view growth — not generic headlines or ad rankings.</p></div><a class="refresh" href="#" onclick="location.href='?refresh='+Date.now();return false">↻ Refresh data</a></section>
+<div class="notice"><strong>Source honesty:</strong> The scanner only shows videos it can actually read from public pages. Paid or sponsored posts with clear disclosures are filtered out. TikTok topic pages are samples, not the full personalized feed. Instagram may block automated access; when that happens, it will be marked unavailable instead of being replaced by manual links.</div>
 <section class="stats">
-<div class="stat"><label>Organic videos collected</label><strong id="videoCount">—</strong></div>
-<div class="stat"><label>Repeated sounds / tags</label><strong id="signalCount">—</strong></div>
-<div class="stat"><label>Creative Center requests</label><strong id="requests">—</strong></div>
-<div class="stat"><label>Trend week ending</label><strong id="week">—</strong></div>
+<div class="stat"><label>Short-form posts collected</label><strong id="videoCount">—</strong></div>
+<div class="stat"><label>Repeated meme signals</label><strong id="signalCount">—</strong></div>
+<div class="stat"><label>Platforms online</label><strong id="platformCount">—</strong></div>
+<div class="stat"><label>Stored scan snapshots</label><strong id="historyCount">—</strong></div>
 </section>
-<section class="section"><div class="section-head"><div><h2>Sounds and formats appearing repeatedly</h2><p>Signals are grouped only when multiple creators use the same sound or hashtag in the sampled videos.</p></div><span class="tiny">Discovery signals, not viral predictions</span></div><div id="signals" class="grid"><div class="loading">Loading trend evidence…</div></div></section>
-<section class="section"><div class="section-head"><div><h2>Organic TikTok videos</h2><p>Actual clips from the Creative Center sample, ranked for inspection.</p></div><span class="tiny">Ad-filtered sample</span></div><div id="clips" class="clips"><div class="loading">Loading videos…</div></div></section>
-<section class="section"><div class="section-head"><div><h2>Platform coverage</h2><p>No manual links pretending to be automatic monitoring.</p></div></div><div class="platforms">
-<article class="platform"><h3>TikTok Creative Center <span id="ttState" class="state limited">Checking</span></h3><p id="ttNote">Waiting for source status.</p></article>
-<article class="platform"><h3>Instagram Reels <span class="state blocked">Not scanned</span></h3><p id="igNote">No reliable global public trend feed is available to this no-login/no-key collector. This is not counted as coverage.</p></article>
-</div></section>
-<p class="foot" id="disclaimer">Scores summarize only the public Creative Center sample and visible metrics. Creative Center categories are not meme labels. A popular video is not automatically a meme; repeated sounds and hashtags are shown as clues for human inspection. The public sample is limited and may change if TikTok changes its page.</p>
+<section class="section"><div class="section-head"><div><h2>Sounds and formats spreading</h2><p>Only repeated sounds or hashtags used by multiple creators are grouped here.</p></div><span class="tiny">Signal strength, not a viral guarantee</span></div><div id="signals" class="grid"><div class="loading">Loading trend evidence…</div></div></section>
+<section class="section"><div class="section-head"><div><h2>Recent short-form videos</h2><p>Actual posts with covers, captions, creators, engagement, and source links.</p></div><span class="tiny">Sponsored disclosures filtered</span></div><div id="clips" class="clips"><div class="loading">Loading videos…</div></div></section>
+<section class="section"><div class="section-head"><div><h2>Platform coverage</h2><p>Live status from the last scheduled collection.</p></div></div><div id="platforms" class="platforms"></div></section>
+<p class="foot" id="disclaimer">A popular clip is not automatically a meme. Repeated sounds and hashtags are clues; early meme potential should be judged from the examples and their growth. This collector uses public pages only and does not bypass login walls or verification screens.</p>
 </main>
 <script>
 let DATA=null;const $=id=>document.getElementById(id);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function safeUrl(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function fmt(v){const n=Number(v||0);if(!Number.isFinite(n))return '—';if(n>=1e9)return (n/1e9).toFixed(1)+'B';if(n>=1e6)return (n/1e6).toFixed(1)+'M';if(n>=1e3)return (n/1e3).toFixed(1)+'K';return Math.round(n).toLocaleString()}
-function date(v){if(!v)return '—';const n=Number(v);const d=(typeof v==='number'||/^\d{10,13}$/.test(String(v)))?new Date(n<1e12?n*1000:n):new Date(v);return isNaN(d)?esc(v):d.toLocaleDateString()}
+function date(v){if(!v)return '—';const n=Number(v);const d=(typeof v==='number'||/^\d{10,13}$/.test(String(v)))?new Date(n<1e12?n*1000:n):new Date(v);return isNaN(d)?esc(v):d.toLocaleString()}
 function renderSignals(){
  const a=DATA.clusters||[];
- if(!a.length){$('signals').innerHTML='<div class="empty">No repeated sounds or hashtags were found in the current organic sample. This is an honest empty result; no unrelated phrases are being promoted as memes.</div>';return}
+ if(!a.length){$('signals').innerHTML='<div class="empty">No repeated sounds or hashtags were confirmed in the latest public sample. We will not invent meme trends from one-off captions.</div>';return}
  $('signals').innerHTML=a.map(c=>{
   const examples=(c.videos||[]).slice(0,4).map(v=>{
    const u=safeUrl(v.url);if(!u)return '';
-   const media=v.cover?safeUrl(v.cover):'';
-   const img=media?'<img src="'+esc(media)+'" loading="lazy" referrerpolicy="no-referrer" alt="">':'<div class="cover-placeholder" style="aspect-ratio:74/66">VIDEO</div>';
-   return '<a class="example" href="'+esc(u)+'" target="_blank" rel="noopener">'+img+'<span>Watch ↗</span></a>';
+   const image=safeUrl(v.cover);
+   const thumb=image?'<img src="'+esc(image)+'" loading="lazy" referrerpolicy="no-referrer" alt="">':'<div class="cover-placeholder" style="aspect-ratio:74/66">VIDEO</div>';
+   return '<a class="example" href="'+esc(u)+'" target="_blank" rel="noopener">'+thumb+'<span>Watch ↗</span></a>';
   }).join('');
-  return '<article class="signal"><div class="signal-head"><div><span class="badge">'+esc(c.kind)+'</span><h3 style="margin-top:9px">'+esc(c.name)+'</h3></div><div class="score">'+esc(c.signal_score)+'</div></div><p class="signal-desc">'+esc(c.explanation)+'</p><div class="signal-meta">'+c.posts+' videos · '+c.creators+' creators · sample signal score / 100</div><div class="examples">'+examples+'</div></article>';
+  return '<article class="signal"><div class="signal-head"><div><span class="badge">'+esc(c.platform)+' · '+esc(c.kind)+'</span><h3>'+esc(c.name)+'</h3></div><div class="score">'+esc(c.signal_score)+'</div></div><p class="signal-desc">'+esc(c.explanation)+'</p><div class="signal-meta">'+c.posts+' posts · '+c.creators+' creators · signal index / 100</div><div class="examples">'+examples+'</div></article>';
  }).join('');
 }
 function renderClips(){
  const a=DATA.videos||[];
- if(!a.length){$('clips').innerHTML='<div class="empty">TikTok returned no organic videos to display. Check the platform status above. The scanner will not fill the page with non-TikTok content.</div>';return}
- $('clips').innerHTML=a.slice(0,36).map(v=>{
-  const image=safeUrl(v.cover),url=safeUrl(v.url),title=v.title||'TikTok video',sound=v.sound_name?'♫ '+v.sound_name:'';
-  const cover=image?'<img class="cover" src="'+esc(image)+'" loading="lazy" referrerpolicy="no-referrer" alt="TikTok video cover" onerror="this.outerHTML=\'<div class=cover-placeholder>PREVIEW NOT AVAILABLE</div>\'">':'<div class="cover-placeholder">VIDEO PREVIEW NOT AVAILABLE</div>';
-  const watch=url?'<a class="watch" href="'+esc(url)+'" target="_blank" rel="noopener">Watch on TikTok ↗</a>':'<span class="tiny">Video link unavailable</span>';
-  return '<article class="clip">'+cover+'<div class="clip-body"><div class="caption">'+esc(title)+'</div><div class="creator">@'+esc(v.creator||'creator')+'</div><div class="category">'+esc((v.categories||[v.category]).join(' · '))+'</div><div class="metrics"><div class="metric"><b>'+fmt(v.views)+'</b><span>Views</span></div><div class="metric"><b>'+(v.engagement_rate?esc(v.engagement_rate)+'%':'—')+'</b><span>Engagement</span></div><div class="metric"><b>'+(v.reach_ratio?esc(v.reach_ratio)+'×':'—')+'</b><span>Views / followers</span></div></div><div class="sound">'+esc(sound)+'</div>'+watch+'</div></article>';
+ if(!a.length){$('clips').innerHTML='<div class="empty">No readable non-promotional short-form posts were returned. Check the source status below. This empty result is better than presenting random ads as memes.</div>';return}
+ $('clips').innerHTML=a.slice(0,48).map(v=>{
+  const image=safeUrl(v.cover),url=safeUrl(v.url),title=v.caption||'Video post',sound=v.sound_name?'♫ '+v.sound_name:'';
+  const cover=image?'<img class="cover" src="'+esc(image)+'" loading="lazy" referrerpolicy="no-referrer" alt="Video cover" onerror="this.outerHTML=\'<div class=cover-placeholder>PREVIEW UNAVAILABLE</div>\'">':'<div class="cover-placeholder">VIDEO PREVIEW NOT AVAILABLE</div>';
+  const watch=url?'<a class="watch" href="'+esc(url)+'" target="_blank" rel="noopener">Watch original ↗</a>':'<span class="tiny">Original link unavailable</span>';
+  const viewsHour=v.views_per_hour===null||v.views_per_hour===undefined?'—':fmt(v.views_per_hour)+'/h';
+  return '<article class="clip">'+cover+'<div class="clip-body"><div class="caption">'+esc(title)+'</div><div class="creator">@'+esc(v.creator||'creator')+'</div><div class="platform-name">'+esc(v.platform)+' · '+esc(date(v.created_at))+'</div><div class="metrics"><div class="metric"><b>'+fmt(v.views)+'</b><span>Views</span></div><div class="metric"><b>'+fmt(v.likes)+'</b><span>Likes</span></div><div class="metric"><b>'+viewsHour+'</b><span>New views/h</span></div></div><div class="sound">'+esc(sound)+'</div>'+watch+'</div></article>';
  }).join('');
 }
+function renderPlatforms(){
+ const a=DATA.sources||[];
+ $('platforms').innerHTML=a.map(s=>{
+  const state=s.status==='ok'?'Online':s.status==='partial'?'Partial':'Unavailable';
+  const cls=s.status==='ok'?'ok':s.status==='partial'?'limited':'blocked';
+  const detail=s.note||s.error||'No source detail';
+  const stats=s.items+' posts collected';
+  return '<article class="platform"><h3>'+esc(s.name)+' <span class="state '+cls+'">'+state+'</span></h3><p>'+esc(detail)+' '+esc(stats)+'. '+(s.error?'Reason: '+esc(s.error):'')+'</p></article>';
+ }).join('')||'<div class="empty">No source status available yet.</div>';
+}
 function render(){
- const d=DATA,s=d.source||{};
+ const d=DATA,sources=d.sources||[];
  $('videoCount').textContent=fmt(d.record_count);
  $('signalCount').textContent=(d.clusters||[]).length;
- $('requests').textContent=(s.requests_ok??0)+' / '+(s.requests_total??0);
- $('week').textContent=date(d.data_window);
- $('status').textContent=s.status==='ok'?'TikTok scan complete':s.status==='partial'?'TikTok scan partial':'TikTok scan unavailable';
- $('ttState').textContent=s.status==='ok'?'Online':s.status==='partial'?'Partial':'Unavailable';
- $('ttState').className='state '+(s.status==='ok'?'ok':s.status==='partial'?'limited':'blocked');
- $('ttNote').textContent=s.note+' '+(s.requests_ok??0)+' of '+(s.requests_total??0)+' category/ranking requests succeeded.';
- $('igNote').textContent=d.instagram?.note||$('igNote').textContent;
+ $('platformCount').textContent=sources.filter(s=>s.status==='ok'||s.status==='partial').length+' / '+sources.length;
+ $('historyCount').textContent=(d.history_snapshots||0);
+ const ok=sources.some(s=>s.status==='ok'||s.status==='partial');
+ $('status').textContent=ok?'Public short-form scan updated':'Public feeds unavailable';
  $('disclaimer').textContent=d.disclaimer||$('disclaimer').textContent;
- renderSignals();renderClips();
+ renderSignals();renderClips();renderPlatforms();
 }
-fetch('./data/latest.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('No latest scan file found');return r.json()}).then(d=>{if(d.schema_version!==3)throw Error('The new TikTok scanner has not published its first scan yet.');DATA=d;render()}).catch(e=>{$('status').textContent='Waiting for first TikTok scan';$('signals').innerHTML='<div class="empty">'+esc(e.message)+'</div>';$('clips').innerHTML='<div class="empty">New data will appear after the first scanner run.</div>'});
+fetch('./data/latest.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('No scan data file found');return r.json()}).then(d=>{if(d.schema_version!==4)throw Error('Waiting for the public TikTok / Reels scanner update.');DATA=d;render()}).catch(e=>{$('status').textContent='Waiting for first public scan';$('signals').innerHTML='<div class="empty">'+esc(e.message)+'</div>';$('clips').innerHTML='<div class="empty">New short-form videos will appear after the public-page scan runs.</div>';$('platforms').innerHTML=''});
 </script></body></html>
