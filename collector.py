@@ -232,7 +232,7 @@ def extract_details(session, meme):
         first_seen = re.search(r"First seen on MemeStand\s*([^.;]+)", page_text, re.I)
         if first_seen:
             meme["first_seen"] = first_seen.group(1).strip()[:80]
-        score = re.search(r"Latest momentum score on file:\s*(\d+(?:\.\d+)?)(?![\d.])", page_text, re.I)
+        score = re.search(r"Latest momentum score on file:\s*(\d+(?:\.\d+)?)", page_text, re.I)
         if score:
             meme["momentum_score"] = float(score.group(1))
         extra_links = host_links(soup)
