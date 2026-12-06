@@ -1,7 +1,592 @@
 {
-  "updated_at": null,
-  "sources": [],
-  "memes": [],
-  "record_count": 0,
-  "disclaimer": "Waiting for first scan."
+  "updated_at": "2026-12-06T16:26:58.019946+00:00",
+  "sources": [
+    {
+      "name": "Google Trends",
+      "ok": true,
+      "items": 70
+    },
+    {
+      "name": "Reddit",
+      "ok": false,
+      "items": 0,
+      "error": "404 Client Error: Not Found for url: https://www.reddit.com/r/memes/.rss?limit=40"
+    },
+    {
+      "name": "Bluesky",
+      "ok": false,
+      "items": 0,
+      "error": "403 Client Error: Forbidden for url: https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=meme&limit=50&sort=latest"
+    },
+    {
+      "name": "Mastodon",
+      "ok": true,
+      "items": 55
+    },
+    {
+      "name": "Hacker News",
+      "ok": true,
+      "items": 50
+    }
+  ],
+  "memes": [
+    {
+      "name": "Spurs Arsenal",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 58,
+      "potential": 92,
+      "source_count": 4,
+      "confidence": "Medium",
+      "sources": [
+        "Google Trends AU",
+        "Google Trends CA",
+        "Google Trends JP",
+        "Google Trends US"
+      ],
+      "links": [
+        {
+          "source": "Google Trends US",
+          "url": "https://trends.google.com/trending/rss?geo=US"
+        },
+        {
+          "source": "Google Trends CA",
+          "url": "https://trends.google.com/trending/rss?geo=CA"
+        },
+        {
+          "source": "Google Trends AU",
+          "url": "https://trends.google.com/trending/rss?geo=AU"
+        },
+        {
+          "source": "Google Trends JP",
+          "url": "https://trends.google.com/trending/rss?geo=JP"
+        }
+      ]
+    },
+    {
+      "name": "Trabzonspor Orum",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 47,
+      "potential": 87,
+      "source_count": 3,
+      "confidence": "Low",
+      "sources": [
+        "Google Trends CA",
+        "Google Trends GB",
+        "Google Trends IN"
+      ],
+      "links": [
+        {
+          "source": "Google Trends GB",
+          "url": "https://trends.google.com/trending/rss?geo=GB"
+        },
+        {
+          "source": "Google Trends CA",
+          "url": "https://trends.google.com/trending/rss?geo=CA"
+        },
+        {
+          "source": "Google Trends IN",
+          "url": "https://trends.google.com/trending/rss?geo=IN"
+        }
+      ]
+    },
+    {
+      "name": "Silentsunday",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 51,
+      "potential": 70,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@geoff_eg/117740034693625081"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@chumblyface/117739818090325913"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@NellytheWillow/117740111139648782"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mstdn.social/@Ivor/117739262439823809"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://toad.social/@Michigander/117739873359896862"
+        }
+      ]
+    },
+    {
+      "name": "Luc Williams-Barnett",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 35,
+      "potential": 67,
+      "source_count": 2,
+      "confidence": "Low",
+      "sources": [
+        "Google Trends GB",
+        "Google Trends IN"
+      ],
+      "links": [
+        {
+          "source": "Google Trends GB",
+          "url": "https://trends.google.com/trending/rss?geo=GB"
+        },
+        {
+          "source": "Google Trends IN",
+          "url": "https://trends.google.com/trending/rss?geo=IN"
+        }
+      ]
+    },
+    {
+      "name": "Results",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 35,
+      "potential": 67,
+      "source_count": 2,
+      "confidence": "Low",
+      "sources": [
+        "Google Trends AU",
+        "Google Trends NZ"
+      ],
+      "links": [
+        {
+          "source": "Google Trends AU",
+          "url": "https://trends.google.com/trending/rss?geo=AU"
+        },
+        {
+          "source": "Google Trends NZ",
+          "url": "https://trends.google.com/trending/rss?geo=NZ"
+        }
+      ]
+    },
+    {
+      "name": "Guardian Reporting Leaving",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@warandpeas/117739954715056588"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@warandpeas/117739954715056588"
+        }
+      ]
+    },
+    {
+      "name": "Rotated Keys It'S",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://hsnl.social/@eloy/117739579971236379"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://hsnl.social/@eloy/117739579971236379"
+        }
+      ]
+    },
+    {
+      "name": "Good Morning",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@sundogplanets/117739793349120166"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@sundogplanets/117739793349120166"
+        }
+      ]
+    },
+    {
+      "name": "Advent Calendar Door",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@sylvia_ritter/117739544122998079"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@sylvia_ritter/117739544122998079"
+        }
+      ]
+    },
+    {
+      "name": "Sorry Advance All",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.gamedev.place/@eniko/117739398053060270"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.gamedev.place/@eniko/117739398053060270"
+        }
+      ]
+    },
+    {
+      "name": "Https Mastodon Social",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@threemaapp/117740013576803818"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@threemaapp/117740013576803818"
+        }
+      ]
+    },
+    {
+      "name": "Jdvance Flaming Idiot",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@grrlscientist/117739237283372206"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@grrlscientist/117739237283372206"
+        }
+      ]
+    },
+    {
+      "name": "Agent Emailed Asking",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://cyberplace.social/@GossiTheDog/117738973921568336"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://cyberplace.social/@GossiTheDog/117738973921568336"
+        }
+      ]
+    },
+    {
+      "name": "Fuuuuuuuuuuuuuuuuuck Chuck Schumer",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mstdn.social/@mcnado/117739649425173232"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mstdn.social/@mcnado/117739649425173232"
+        }
+      ]
+    },
+    {
+      "name": "Cold Season Opera",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@meganmariehart/117739544320065388"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@meganmariehart/117739544320065388"
+        }
+      ]
+    },
+    {
+      "name": "Otd 1928 Banana",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@gutenberg_org/117740001909907559"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.social/@gutenberg_org/117740001909907559"
+        }
+      ]
+    },
+    {
+      "name": "Fediverse Magical Place",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://manitu.social/@felsqualle/117738896938760840"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://manitu.social/@felsqualle/117738896938760840"
+        }
+      ]
+    },
+    {
+      "name": "Kurt Vonnegut Talking",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://merveilles.town/@i_dabble/117738692826435426"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://merveilles.town/@i_dabble/117738692826435426"
+        }
+      ]
+    },
+    {
+      "name": "December 1937 Dutch",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.world/@auschwitzmuseum/117739974169150775"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mastodon.world/@auschwitzmuseum/117739974169150775"
+        }
+      ]
+    },
+    {
+      "name": "Once Again Participated",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://chaos.social/@polpo/117739935088397135"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://chaos.social/@polpo/117739935088397135"
+        }
+      ]
+    },
+    {
+      "name": "Saw-Whet Owl Gets",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mas.to/@owlsintowels/117739220307267767"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mas.to/@owlsintowels/117739220307267767"
+        }
+      ]
+    },
+    {
+      "name": "Happy Independence Day",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://mementomori.social/@rolle/117739603663688203"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://mementomori.social/@rolle/117739603663688203"
+        }
+      ]
+    },
+    {
+      "name": "Promised Full Guide",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 25,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Mastodon"
+      ],
+      "links": [
+        {
+          "source": "Mastodon",
+          "url": "https://infosec.exchange/@mttaggart/117740028133682476"
+        },
+        {
+          "source": "Mastodon",
+          "url": "https://infosec.exchange/@mttaggart/117740028133682476"
+        }
+      ]
+    },
+    {
+      "name": "Bitter Lesson Agent",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 18,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Hacker News"
+      ],
+      "links": [
+        {
+          "source": "Hacker News",
+          "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+        },
+        {
+          "source": "Hacker News",
+          "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+        }
+      ]
+    },
+    {
+      "name": "Show Ccbuild Build",
+      "summary": "Public-source mentions grouped by shared keywords",
+      "popularity": 18,
+      "potential": 52,
+      "source_count": 1,
+      "confidence": "Low",
+      "sources": [
+        "Hacker News"
+      ],
+      "links": [
+        {
+          "source": "Hacker News",
+          "url": "https://github.com/aniket-ray/ccbuild"
+        },
+        {
+          "source": "Hacker News",
+          "url": "https://github.com/aniket-ray/ccbuild"
+        }
+      ]
+    }
+  ],
+  "record_count": 175,
+  "disclaimer": "Heuristic public-data prototype; not global internet coverage."
 }
