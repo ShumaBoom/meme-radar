@@ -1,4 +1,4 @@
-name: Meme Radar — public short-form scan test
+name: Meme Radar — meme report refresh
 on:
   workflow_dispatch:
   push:
@@ -8,15 +8,18 @@ on:
       - "index.html"
       - "requirements.txt"
       - ".github/workflows/scan.yml"
+  schedule:
+    # MemeStand says its editorial rankings update hourly during its publishing window.
+    - cron: "20 * * * *"
 permissions:
   contents: write
 concurrency:
-  group: meme-radar-public-scan
+  group: meme-radar-memestand-refresh
   cancel-in-progress: false
 jobs:
-  scan:
+  refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,11 +27,11 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python collector.py
-      - name: Save public short-form data and history
+      - name: Save current meme report data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/shortform_history.json
-          git diff --cached --quiet || git commit -m "Update public short-form meme signals"
+          git add data/latest.json
+          git diff --cached --quiet || git commit -m "Refresh public short-form meme report"
           git pull --rebase origin main
           git push
