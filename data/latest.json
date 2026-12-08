@@ -1,27 +1,27 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-08T20:19:39.327570+00:00",
+  "updated_at": "2026-12-08T21:13:13.783335+00:00",
   "source_name": "MemeStand public editorial rankings",
   "sources": [
     {
       "name": "MemeStand today report",
       "status": "ok",
       "url": "https://memestand.com/top-memes-today/",
-      "updated_label": "TUE DEC 8, 2026 11:21 AM PT",
+      "updated_label": "TUE DEC 8, 2026 12:23 PM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand week report",
       "status": "ok",
       "url": "https://memestand.com/trending-memes-this-week/",
-      "updated_label": "TUE DEC 8, 2026 11:21 AM PT",
+      "updated_label": "TUE DEC 8, 2026 12:23 PM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand index report",
       "status": "ok",
       "url": "https://memestand.com/meme-index/",
-      "updated_label": "TUE DEC 8, 2026 11:21 AM PT",
+      "updated_label": "TUE DEC 8, 2026 12:23 PM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     }
   ],
