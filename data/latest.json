@@ -1,174 +1,31 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-19T07:56:41.002678+00:00",
+  "updated_at": "2026-12-19T14:13:37.947545+00:00",
   "source_name": "MemeStand public editorial rankings",
   "sources": [
     {
       "name": "MemeStand today report",
       "status": "ok",
       "url": "https://memestand.com/top-memes-today/",
-      "updated_label": "FRI DEC 18, 2026 11:13 PM PT",
+      "updated_label": "SAT DEC 19, 2026 5:20 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand week report",
       "status": "ok",
       "url": "https://memestand.com/trending-memes-this-week/",
-      "updated_label": "FRI DEC 18, 2026 11:13 PM PT",
+      "updated_label": "SAT DEC 19, 2026 5:20 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand index report",
       "status": "ok",
       "url": "https://memestand.com/meme-index/",
-      "updated_label": "FRI DEC 18, 2026 11:13 PM PT",
+      "updated_label": "SAT DEC 19, 2026 5:20 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     }
   ],
-  "today": [
-    {
-      "slug": "evil-gotham-chess-bot",
-      "title": "Evil Gotham Chess: Friendly Chess.com Bot Turns Dark Mid-game",
-      "period": "Today",
-      "rank": 1,
-      "platform": "TikTok",
-      "creator": "lenny.de4",
-      "original_url": "https://www.tiktok.com/@lenny.de4/video/7714734784429247783",
-      "explainer_url": "https://memestand.com/meme/evil-gotham-chess-bot/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@lenny.de4/video/7714734784429247783",
-          "label": "@lenny.de4"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq/video/7720847545139760414",
-          "label": "TikTok"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@poopmaster333717/video/7716837296292613397",
-          "label": "@poopmaster333717 on TikTok (Dec 7, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@digginginit/video/7718850753309232397",
-          "label": "@digginginit on TikTok (animation, Dec 13, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "Videos show a game against the cheerful GothamChess (Levy Rozman) bot on Chess.com, the one that chats with encouraging lines like \"Checkmate is coming! You've got this\". Then the player makes a move, the board goes dark, creepy music starts, and the bot's avatar turns into a shadowy, menacing version of itself. People made their own takes: Evil Levy tauntin",
-      "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #1 today ( Dec 18, 2026 ); #3 this week ( Dec 18, 2026 ); #2 this month ( Dec 18, 2026 ).",
-      "stage": "New",
-      "first_seen": "December 18, 2026",
-      "momentum_score": 70.7,
-      "image": "",
-      "source": "MemeStand",
-      "week_rank": 3,
-      "today_rank": 1
-    },
-    {
-      "slug": "randy-dance-animation-meme",
-      "title": "'Randy Dance' Animation Trend: Artists Redo the Dance with Their Own Characters",
-      "period": "Today",
-      "rank": 2,
-      "platform": "TikTok",
-      "creator": "reqdeca",
-      "original_url": "https://www.youtube.com/watch?v=2mfDf195lq4",
-      "explainer_url": "https://memestand.com/meme/randy-dance-animation-meme/",
-      "related_sources": [
-        {
-          "platform": "YouTube",
-          "url": "https://www.youtube.com/watch?v=2mfDf195lq4",
-          "label": "@Eben__flo"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq/video/7720281770725231885",
-          "label": "TikTok"
-        },
-        {
-          "platform": "YouTube",
-          "url": "https://www.youtube.com/watch?v=fMUEkAb4Iro",
-          "label": "@Itsrainingsomewhereclose on YouTube (extended remix, Nov 28, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "Artists and animators take the goofy, high-kicking dance Randy Marsh does in a South Park episode and redo it with their own characters, set to the catchy 'Randy Dance' song. Each version keeps the same moves and music and swaps in someone new: original characters, video game characters in Blender, Minecraft skins or Left 4 Dead survivors. The joke is seeing",
-      "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #2 today ( Dec 18, 2026 ); #4 this week ( Dec 18, 2026 ); #3 this month ( Dec 18, 2026 ).",
-      "stage": "New",
-      "first_seen": "December 18, 2026",
-      "momentum_score": 68.4,
-      "image": "",
-      "source": "MemeStand",
-      "today_rank": 2
-    },
-    {
-      "slug": "jimmy-neutron-wassup-dance",
-      "title": "Jimmy Neutron 'Wassup' AI Dance Takes Over TikTok",
-      "period": "Today",
-      "rank": 3,
-      "platform": "TikTok",
-      "creator": "reqdeca",
-      "original_url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
-      "explainer_url": "https://memestand.com/meme/jimmy-neutron-wassup-dance/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
-          "label": "@reqdeca"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@tay4dawinn_/video/7699852567811083550",
-          "label": "@tay4dawinn_ on TikTok (the real group dance the moves come from, Oct 23, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@real5starrjxrdan/video/7717847150624771342",
-          "label": "@real5starrjxrdan on TikTok (Christmas countdown caption, Dec 10, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@5ivstar2/video/7718196973836242189",
-          "label": "@5ivstar2 on TikTok (dance-circle caption, Dec 11, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@mrtakeyomama3/video/7718801511572098334",
-          "label": "@mrtakeyomama3 on TikTok (version with other cartoon characters, Dec 13, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@jkim.6/video/7719984316326890782",
-          "label": "@jkim.6 on TikTok (real group recreation, Dec 16, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "An AI-generated video shows the cast of Jimmy Neutron: Boy Genius (Jimmy, Carl, Sheen, Cindy, Libby, Jimmy's parents and more) taking turns doing a bouncy dance in a backyard to a remix of Drake and Jhené Aiko's \"From Time\" that loops \"Wassup, been a minute, wassup.\" People reuse it in three main ways: as a reaction clip with captions about being excited (\"m",
-      "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #3 today ( Dec 18, 2026 ); #6 this week ( Dec 18, 2026 ); #5 this month ( Dec 18, 2026 ).",
-      "stage": "New",
-      "first_seen": "December 18, 2026",
-      "momentum_score": 64.8,
-      "image": "",
-      "source": "MemeStand",
-      "week_rank": 6,
-      "today_rank": 3
-    }
-  ],
+  "today": [],
   "week": [
     {
       "slug": "evil-gotham-chess-bot",
@@ -184,15 +41,36 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@lenny.de4/video/7714734784429247783",
           "label": "@lenny.de4"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq/video/7720847545139760414",
+          "label": "TikTok"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@poopmaster333717/video/7716837296292613397",
+          "label": "@poopmaster333717 on TikTok (Dec 7, 2026)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@digginginit/video/7718850753309232397",
+          "label": "@digginginit on TikTok (animation, Dec 13, 2026)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
         }
       ],
-      "summary": "",
-      "why_trending": "",
-      "stage": "Unclassified",
-      "first_seen": "",
-      "momentum_score": null,
+      "summary": "Videos show a game against the cheerful GothamChess (Levy Rozman) bot on Chess.com, the one that chats with encouraging lines like \"Checkmate is coming! You've got this\". Then the player makes a move, the board goes dark, creepy music starts, and the bot's avatar turns into a shadowy, menacing version of itself. People made their own takes: Evil Levy tauntin",
+      "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #1 today ( Dec 18, 2026 ); #3 this week ( Dec 18, 2026 ); #2 this month ( Dec 18, 2026 ).",
+      "stage": "Peaking",
+      "first_seen": "December 18, 2026",
+      "momentum_score": 70.7,
       "image": "",
-      "source": "MemeStand"
+      "source": "MemeStand",
+      "week_rank": 3
     },
     {
       "slug": "jimmy-neutron-wassup-dance",
@@ -208,23 +86,54 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
           "label": "@reqdeca"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@tay4dawinn_/video/7699852567811083550",
+          "label": "@tay4dawinn_ on TikTok (the real group dance the moves come from, Oct 23, 2026)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@real5starrjxrdan/video/7717847150624771342",
+          "label": "@real5starrjxrdan on TikTok (Christmas countdown caption, Dec 10, 2026)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@5ivstar2/video/7718196973836242189",
+          "label": "@5ivstar2 on TikTok (dance-circle caption, Dec 11, 2026)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@mrtakeyomama3/video/7718801511572098334",
+          "label": "@mrtakeyomama3 on TikTok (version with other cartoon characters, Dec 13, 2026)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@jkim.6/video/7719984316326890782",
+          "label": "@jkim.6 on TikTok (real group recreation, Dec 16, 2026)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
         }
       ],
-      "summary": "",
-      "why_trending": "",
-      "stage": "Unclassified",
-      "first_seen": "",
-      "momentum_score": null,
+      "summary": "An AI-generated video shows the cast of Jimmy Neutron: Boy Genius (Jimmy, Carl, Sheen, Cindy, Libby, Jimmy's parents and more) taking turns doing a bouncy dance in a backyard to a remix of Drake and Jhené Aiko's \"From Time\" that loops \"Wassup, been a minute, wassup.\" People reuse it in three main ways: as a reaction clip with captions about being excited (\"m",
+      "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #3 today ( Dec 18, 2026 ); #6 this week ( Dec 18, 2026 ); #5 this month ( Dec 18, 2026 ).",
+      "stage": "Peaking",
+      "first_seen": "December 18, 2026",
+      "momentum_score": 64.8,
       "image": "",
-      "source": "MemeStand"
+      "source": "MemeStand",
+      "week_rank": 6
     }
   ],
   "memes": [
     {
       "slug": "evil-gotham-chess-bot",
       "title": "Evil Gotham Chess: Friendly Chess.com Bot Turns Dark Mid-game",
-      "period": "Today",
-      "rank": 1,
+      "period": "This week",
+      "rank": 3,
       "platform": "TikTok",
       "creator": "lenny.de4",
       "original_url": "https://www.tiktok.com/@lenny.de4/video/7714734784429247783",
@@ -258,59 +167,18 @@
       ],
       "summary": "Videos show a game against the cheerful GothamChess (Levy Rozman) bot on Chess.com, the one that chats with encouraging lines like \"Checkmate is coming! You've got this\". Then the player makes a move, the board goes dark, creepy music starts, and the bot's avatar turns into a shadowy, menacing version of itself. People made their own takes: Evil Levy tauntin",
       "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #1 today ( Dec 18, 2026 ); #3 this week ( Dec 18, 2026 ); #2 this month ( Dec 18, 2026 ).",
-      "stage": "New",
+      "stage": "Peaking",
       "first_seen": "December 18, 2026",
       "momentum_score": 70.7,
       "image": "",
       "source": "MemeStand",
-      "week_rank": 3,
-      "today_rank": 1
-    },
-    {
-      "slug": "randy-dance-animation-meme",
-      "title": "'Randy Dance' Animation Trend: Artists Redo the Dance with Their Own Characters",
-      "period": "Today",
-      "rank": 2,
-      "platform": "TikTok",
-      "creator": "reqdeca",
-      "original_url": "https://www.youtube.com/watch?v=2mfDf195lq4",
-      "explainer_url": "https://memestand.com/meme/randy-dance-animation-meme/",
-      "related_sources": [
-        {
-          "platform": "YouTube",
-          "url": "https://www.youtube.com/watch?v=2mfDf195lq4",
-          "label": "@Eben__flo"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq/video/7720281770725231885",
-          "label": "TikTok"
-        },
-        {
-          "platform": "YouTube",
-          "url": "https://www.youtube.com/watch?v=fMUEkAb4Iro",
-          "label": "@Itsrainingsomewhereclose on YouTube (extended remix, Nov 28, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "Artists and animators take the goofy, high-kicking dance Randy Marsh does in a South Park episode and redo it with their own characters, set to the catchy 'Randy Dance' song. Each version keeps the same moves and music and swaps in someone new: original characters, video game characters in Blender, Minecraft skins or Left 4 Dead survivors. The joke is seeing",
-      "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #2 today ( Dec 18, 2026 ); #4 this week ( Dec 18, 2026 ); #3 this month ( Dec 18, 2026 ).",
-      "stage": "New",
-      "first_seen": "December 18, 2026",
-      "momentum_score": 68.4,
-      "image": "",
-      "source": "MemeStand",
-      "today_rank": 2
+      "week_rank": 3
     },
     {
       "slug": "jimmy-neutron-wassup-dance",
       "title": "Jimmy Neutron 'Wassup' AI Dance Takes Over TikTok",
-      "period": "Today",
-      "rank": 3,
+      "period": "This week",
+      "rank": 6,
       "platform": "TikTok",
       "creator": "reqdeca",
       "original_url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
@@ -354,160 +222,16 @@
       ],
       "summary": "An AI-generated video shows the cast of Jimmy Neutron: Boy Genius (Jimmy, Carl, Sheen, Cindy, Libby, Jimmy's parents and more) taking turns doing a bouncy dance in a backyard to a remix of Drake and Jhené Aiko's \"From Time\" that loops \"Wassup, been a minute, wassup.\" People reuse it in three main ways: as a reaction clip with captions about being excited (\"m",
       "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #3 today ( Dec 18, 2026 ); #6 this week ( Dec 18, 2026 ); #5 this month ( Dec 18, 2026 ).",
-      "stage": "New",
+      "stage": "Peaking",
       "first_seen": "December 18, 2026",
       "momentum_score": 64.8,
       "image": "",
       "source": "MemeStand",
-      "week_rank": 6,
-      "today_rank": 3
+      "week_rank": 6
     }
   ],
-  "new_rising": [
-    {
-      "slug": "evil-gotham-chess-bot",
-      "title": "Evil Gotham Chess: Friendly Chess.com Bot Turns Dark Mid-game",
-      "period": "Today",
-      "rank": 1,
-      "platform": "TikTok",
-      "creator": "lenny.de4",
-      "original_url": "https://www.tiktok.com/@lenny.de4/video/7714734784429247783",
-      "explainer_url": "https://memestand.com/meme/evil-gotham-chess-bot/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@lenny.de4/video/7714734784429247783",
-          "label": "@lenny.de4"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq/video/7720847545139760414",
-          "label": "TikTok"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@poopmaster333717/video/7716837296292613397",
-          "label": "@poopmaster333717 on TikTok (Dec 7, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@digginginit/video/7718850753309232397",
-          "label": "@digginginit on TikTok (animation, Dec 13, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "Videos show a game against the cheerful GothamChess (Levy Rozman) bot on Chess.com, the one that chats with encouraging lines like \"Checkmate is coming! You've got this\". Then the player makes a move, the board goes dark, creepy music starts, and the bot's avatar turns into a shadowy, menacing version of itself. People made their own takes: Evil Levy tauntin",
-      "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #1 today ( Dec 18, 2026 ); #3 this week ( Dec 18, 2026 ); #2 this month ( Dec 18, 2026 ).",
-      "stage": "New",
-      "first_seen": "December 18, 2026",
-      "momentum_score": 70.7,
-      "image": "",
-      "source": "MemeStand",
-      "week_rank": 3,
-      "today_rank": 1
-    },
-    {
-      "slug": "randy-dance-animation-meme",
-      "title": "'Randy Dance' Animation Trend: Artists Redo the Dance with Their Own Characters",
-      "period": "Today",
-      "rank": 2,
-      "platform": "TikTok",
-      "creator": "reqdeca",
-      "original_url": "https://www.youtube.com/watch?v=2mfDf195lq4",
-      "explainer_url": "https://memestand.com/meme/randy-dance-animation-meme/",
-      "related_sources": [
-        {
-          "platform": "YouTube",
-          "url": "https://www.youtube.com/watch?v=2mfDf195lq4",
-          "label": "@Eben__flo"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq/video/7720281770725231885",
-          "label": "TikTok"
-        },
-        {
-          "platform": "YouTube",
-          "url": "https://www.youtube.com/watch?v=fMUEkAb4Iro",
-          "label": "@Itsrainingsomewhereclose on YouTube (extended remix, Nov 28, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "Artists and animators take the goofy, high-kicking dance Randy Marsh does in a South Park episode and redo it with their own characters, set to the catchy 'Randy Dance' song. Each version keeps the same moves and music and swaps in someone new: original characters, video game characters in Blender, Minecraft skins or Left 4 Dead survivors. The joke is seeing",
-      "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #2 today ( Dec 18, 2026 ); #4 this week ( Dec 18, 2026 ); #3 this month ( Dec 18, 2026 ).",
-      "stage": "New",
-      "first_seen": "December 18, 2026",
-      "momentum_score": 68.4,
-      "image": "",
-      "source": "MemeStand",
-      "today_rank": 2
-    },
-    {
-      "slug": "jimmy-neutron-wassup-dance",
-      "title": "Jimmy Neutron 'Wassup' AI Dance Takes Over TikTok",
-      "period": "Today",
-      "rank": 3,
-      "platform": "TikTok",
-      "creator": "reqdeca",
-      "original_url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
-      "explainer_url": "https://memestand.com/meme/jimmy-neutron-wassup-dance/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
-          "label": "@reqdeca"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@tay4dawinn_/video/7699852567811083550",
-          "label": "@tay4dawinn_ on TikTok (the real group dance the moves come from, Oct 23, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@real5starrjxrdan/video/7717847150624771342",
-          "label": "@real5starrjxrdan on TikTok (Christmas countdown caption, Dec 10, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@5ivstar2/video/7718196973836242189",
-          "label": "@5ivstar2 on TikTok (dance-circle caption, Dec 11, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@mrtakeyomama3/video/7718801511572098334",
-          "label": "@mrtakeyomama3 on TikTok (version with other cartoon characters, Dec 13, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@jkim.6/video/7719984316326890782",
-          "label": "@jkim.6 on TikTok (real group recreation, Dec 16, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "An AI-generated video shows the cast of Jimmy Neutron: Boy Genius (Jimmy, Carl, Sheen, Cindy, Libby, Jimmy's parents and more) taking turns doing a bouncy dance in a backyard to a remix of Drake and Jhené Aiko's \"From Time\" that loops \"Wassup, been a minute, wassup.\" People reuse it in three main ways: as a reaction clip with captions about being excited (\"m",
-      "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #3 today ( Dec 18, 2026 ); #6 this week ( Dec 18, 2026 ); #5 this month ( Dec 18, 2026 ).",
-      "stage": "New",
-      "first_seen": "December 18, 2026",
-      "momentum_score": 64.8,
-      "image": "",
-      "source": "MemeStand",
-      "week_rank": 6,
-      "today_rank": 3
-    }
-  ],
-  "record_count": 3,
+  "new_rising": [],
+  "record_count": 2,
   "method": "Headlines, ranks, status labels and short descriptions are sourced from MemeStand's public editorial reports, which link to checked original posts and explainers. Only items whose credited primary platform is TikTok, Instagram or YouTube are included. MemeStand is an independent cross-platform source, not a complete feed from any social platform.",
   "disclaimer": "Meme Radar is re-publishing only short, attributed excerpts with links to MemeStand and the credited original post. Rankings and stages are MemeStand's editorial signals, not ChatGPT's own platform-wide measurements. Coverage is limited to the items that its editors publish."
 }
