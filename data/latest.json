@@ -1,27 +1,27 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-19T02:14:01.122905+00:00",
+  "updated_at": "2026-12-19T07:56:41.002678+00:00",
   "source_name": "MemeStand public editorial rankings",
   "sources": [
     {
       "name": "MemeStand today report",
       "status": "ok",
       "url": "https://memestand.com/top-memes-today/",
-      "updated_label": "FRI DEC 18, 2026 5:22 PM PT",
+      "updated_label": "FRI DEC 18, 2026 11:13 PM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand week report",
       "status": "ok",
       "url": "https://memestand.com/trending-memes-this-week/",
-      "updated_label": "FRI DEC 18, 2026 5:22 PM PT",
+      "updated_label": "FRI DEC 18, 2026 11:13 PM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand index report",
       "status": "ok",
       "url": "https://memestand.com/meme-index/",
-      "updated_label": "FRI DEC 18, 2026 5:22 PM PT",
+      "updated_label": "FRI DEC 18, 2026 11:13 PM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     }
   ],
@@ -40,6 +40,11 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@lenny.de4/video/7714734784429247783",
           "label": "@lenny.de4"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq/video/7720847545139760414",
+          "label": "TikTok"
         },
         {
           "platform": "TikTok",
@@ -232,6 +237,11 @@
         },
         {
           "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq/video/7720847545139760414",
+          "label": "TikTok"
+        },
+        {
+          "platform": "TikTok",
           "url": "https://www.tiktok.com/@poopmaster333717/video/7716837296292613397",
           "label": "@poopmaster333717 on TikTok (Dec 7, 2026)"
         },
@@ -368,6 +378,11 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@lenny.de4/video/7714734784429247783",
           "label": "@lenny.de4"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq/video/7720847545139760414",
+          "label": "TikTok"
         },
         {
           "platform": "TikTok",
