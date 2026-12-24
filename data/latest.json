@@ -1,27 +1,27 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-24T03:16:54.245601+00:00",
+  "updated_at": "2026-12-24T10:30:30.273055+00:00",
   "source_name": "MemeStand public editorial rankings",
   "sources": [
     {
       "name": "MemeStand today report",
       "status": "ok",
       "url": "https://memestand.com/top-memes-today/",
-      "updated_label": "WED DEC 23, 2026 6:33 PM PT",
+      "updated_label": "THU DEC 24, 2026 2:17 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand week report",
       "status": "ok",
       "url": "https://memestand.com/trending-memes-this-week/",
-      "updated_label": "WED DEC 23, 2026 6:33 PM PT",
+      "updated_label": "THU DEC 24, 2026 2:17 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand index report",
       "status": "ok",
       "url": "https://memestand.com/meme-index/",
-      "updated_label": "WED DEC 23, 2026 6:33 PM PT",
+      "updated_label": "THU DEC 24, 2026 2:17 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     }
   ],
@@ -73,10 +73,40 @@
       "week_rank": 3
     },
     {
+      "slug": "lalala-pipipi",
+      "title": "'Lalala Pipipi' Animation Meme: Characters Swing From Angry to Sad to Happy in Fresh Artist Copies",
+      "period": "This week",
+      "rank": 7,
+      "platform": "TikTok",
+      "creator": "reqdeca",
+      "original_url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
+      "explainer_url": "https://memestand.com/meme/lalala-pipipi/",
+      "related_sources": [
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
+          "label": "TikTok"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
+        }
+      ],
+      "summary": "A short animation meme in which a character, seen from above and often standing on a green lawn, looks up at the camera and swings through three moods: an angry little outburst, a sad or pleading look, then a big happy grin, while a sped-up voice sings the nonsense syllables \"lalala pipipi.\" Artists redraw the same mood cycle with their own characters, chibi",
+      "why_trending": "First seen on MemeStand December 24, 2026 . Peak rank: #1 today ( Dec 24, 2026 ); #7 this week ( Dec 24, 2026 ); #6 this month ( Dec 24, 2026 ).",
+      "stage": "New",
+      "first_seen": "December 24, 2026",
+      "momentum_score": 66.3,
+      "image": "",
+      "source": "MemeStand",
+      "week_rank": 7
+    },
+    {
       "slug": "jimmy-neutron-wassup-dance",
       "title": "Jimmy Neutron 'Wassup' AI Dance Takes Over TikTok",
       "period": "This week",
-      "rank": 7,
+      "rank": 8,
       "platform": "TikTok",
       "creator": "reqdeca",
       "original_url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
@@ -125,10 +155,40 @@
       "momentum_score": 64.8,
       "image": "",
       "source": "MemeStand",
-      "week_rank": 7
+      "week_rank": 8
     }
   ],
   "memes": [
+    {
+      "slug": "lalala-pipipi",
+      "title": "'Lalala Pipipi' Animation Meme: Characters Swing From Angry to Sad to Happy in Fresh Artist Copies",
+      "period": "This week",
+      "rank": 7,
+      "platform": "TikTok",
+      "creator": "reqdeca",
+      "original_url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
+      "explainer_url": "https://memestand.com/meme/lalala-pipipi/",
+      "related_sources": [
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
+          "label": "TikTok"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
+        }
+      ],
+      "summary": "A short animation meme in which a character, seen from above and often standing on a green lawn, looks up at the camera and swings through three moods: an angry little outburst, a sad or pleading look, then a big happy grin, while a sped-up voice sings the nonsense syllables \"lalala pipipi.\" Artists redraw the same mood cycle with their own characters, chibi",
+      "why_trending": "First seen on MemeStand December 24, 2026 . Peak rank: #1 today ( Dec 24, 2026 ); #7 this week ( Dec 24, 2026 ); #6 this month ( Dec 24, 2026 ).",
+      "stage": "New",
+      "first_seen": "December 24, 2026",
+      "momentum_score": 66.3,
+      "image": "",
+      "source": "MemeStand",
+      "week_rank": 7
+    },
     {
       "slug": "evil-gotham-chess-bot",
       "title": "Evil Gotham Chess: Friendly Chess.com Bot Turns Dark Mid-game",
@@ -178,7 +238,7 @@
       "slug": "jimmy-neutron-wassup-dance",
       "title": "Jimmy Neutron 'Wassup' AI Dance Takes Over TikTok",
       "period": "This week",
-      "rank": 7,
+      "rank": 8,
       "platform": "TikTok",
       "creator": "reqdeca",
       "original_url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
@@ -227,11 +287,42 @@
       "momentum_score": 64.8,
       "image": "",
       "source": "MemeStand",
+      "week_rank": 8
+    }
+  ],
+  "new_rising": [
+    {
+      "slug": "lalala-pipipi",
+      "title": "'Lalala Pipipi' Animation Meme: Characters Swing From Angry to Sad to Happy in Fresh Artist Copies",
+      "period": "This week",
+      "rank": 7,
+      "platform": "TikTok",
+      "creator": "reqdeca",
+      "original_url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
+      "explainer_url": "https://memestand.com/meme/lalala-pipipi/",
+      "related_sources": [
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
+          "label": "TikTok"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
+        }
+      ],
+      "summary": "A short animation meme in which a character, seen from above and often standing on a green lawn, looks up at the camera and swings through three moods: an angry little outburst, a sad or pleading look, then a big happy grin, while a sped-up voice sings the nonsense syllables \"lalala pipipi.\" Artists redraw the same mood cycle with their own characters, chibi",
+      "why_trending": "First seen on MemeStand December 24, 2026 . Peak rank: #1 today ( Dec 24, 2026 ); #7 this week ( Dec 24, 2026 ); #6 this month ( Dec 24, 2026 ).",
+      "stage": "New",
+      "first_seen": "December 24, 2026",
+      "momentum_score": 66.3,
+      "image": "",
+      "source": "MemeStand",
       "week_rank": 7
     }
   ],
-  "new_rising": [],
-  "record_count": 2,
+  "record_count": 3,
   "method": "Headlines, ranks, status labels and short descriptions are sourced from MemeStand's public editorial reports, which link to checked original posts and explainers. Only items whose credited primary platform is TikTok, Instagram or YouTube are included. MemeStand is an independent cross-platform source, not a complete feed from any social platform.",
   "disclaimer": "Meme Radar is re-publishing only short, attributed excerpts with links to MemeStand and the credited original post. Rankings and stages are MemeStand's editorial signals, not ChatGPT's own platform-wide measurements. Coverage is limited to the items that its editors publish."
 }
