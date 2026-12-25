@@ -1,31 +1,62 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-25T03:09:36.507514+00:00",
+  "updated_at": "2026-12-25T10:36:50.467907+00:00",
   "source_name": "MemeStand public editorial rankings",
   "sources": [
     {
       "name": "MemeStand today report",
       "status": "ok",
       "url": "https://memestand.com/top-memes-today/",
-      "updated_label": "THU DEC 24, 2026 6:19 PM PT",
+      "updated_label": "FRI DEC 25, 2026 2:19 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand week report",
       "status": "ok",
       "url": "https://memestand.com/trending-memes-this-week/",
-      "updated_label": "THU DEC 24, 2026 6:19 PM PT",
+      "updated_label": "FRI DEC 25, 2026 2:19 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand index report",
       "status": "ok",
       "url": "https://memestand.com/meme-index/",
-      "updated_label": "THU DEC 24, 2026 6:19 PM PT",
+      "updated_label": "FRI DEC 25, 2026 2:19 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     }
   ],
-  "today": [],
+  "today": [
+    {
+      "slug": "didi-camel",
+      "title": "Didi Camel (Skull Camel): Surreal Instagram Camel Edit Spreads in New X Remixes",
+      "period": "Today",
+      "rank": 3,
+      "platform": "Instagram",
+      "creator": "music.4dayz",
+      "original_url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
+      "explainer_url": "https://memestand.com/meme/didi-camel/",
+      "related_sources": [
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
+          "label": "@music.4dayz"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
+        }
+      ],
+      "summary": "A surreal emoji meme built around a gray, one-humped camel with a skull for a head. People paste the emoji, redraw it, or drop it into existing image macros, often joking about \"didi camel\" or \"4 didi camels.\" The name is a deliberate misspelling play on \"Didy,\" itself a misspelling of Diddy.",
+      "why_trending": "First seen on MemeStand December 25, 2026 . Peak rank: #3 today ( Dec 25, 2026 ).",
+      "stage": "New",
+      "first_seen": "December 25, 2026",
+      "momentum_score": 50.4,
+      "image": "",
+      "source": "MemeStand",
+      "today_rank": 3
+    }
+  ],
   "week": [
     {
       "slug": "evil-gotham-chess-bot",
@@ -95,7 +126,7 @@
       ],
       "summary": "A short animation meme in which a character, seen from above and often standing on a green lawn, looks up at the camera and swings through three moods: an angry little outburst, a sad or pleading look, then a big happy grin, while a sped-up voice sings the nonsense syllables \"lalala pipipi.\" Artists redraw the same mood cycle with their own characters, chibi",
       "why_trending": "First seen on MemeStand December 24, 2026 . Peak rank: #1 today ( Dec 24, 2026 ); #7 this week ( Dec 24, 2026 ); #6 this month ( Dec 24, 2026 ).",
-      "stage": "New",
+      "stage": "Peaking",
       "first_seen": "December 24, 2026",
       "momentum_score": 66.3,
       "image": "",
@@ -160,19 +191,19 @@
   ],
   "memes": [
     {
-      "slug": "lalala-pipipi",
-      "title": "'Lalala Pipipi' Animation Meme: Characters Swing From Angry to Sad to Happy in Fresh Artist Copies",
-      "period": "This week",
-      "rank": 7,
-      "platform": "TikTok",
-      "creator": "reqdeca",
-      "original_url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
-      "explainer_url": "https://memestand.com/meme/lalala-pipipi/",
+      "slug": "didi-camel",
+      "title": "Didi Camel (Skull Camel): Surreal Instagram Camel Edit Spreads in New X Remixes",
+      "period": "Today",
+      "rank": 3,
+      "platform": "Instagram",
+      "creator": "music.4dayz",
+      "original_url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
+      "explainer_url": "https://memestand.com/meme/didi-camel/",
       "related_sources": [
         {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
-          "label": "TikTok"
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
+          "label": "@music.4dayz"
         },
         {
           "platform": "TikTok",
@@ -180,14 +211,14 @@
           "label": "TikTok"
         }
       ],
-      "summary": "A short animation meme in which a character, seen from above and often standing on a green lawn, looks up at the camera and swings through three moods: an angry little outburst, a sad or pleading look, then a big happy grin, while a sped-up voice sings the nonsense syllables \"lalala pipipi.\" Artists redraw the same mood cycle with their own characters, chibi",
-      "why_trending": "First seen on MemeStand December 24, 2026 . Peak rank: #1 today ( Dec 24, 2026 ); #7 this week ( Dec 24, 2026 ); #6 this month ( Dec 24, 2026 ).",
+      "summary": "A surreal emoji meme built around a gray, one-humped camel with a skull for a head. People paste the emoji, redraw it, or drop it into existing image macros, often joking about \"didi camel\" or \"4 didi camels.\" The name is a deliberate misspelling play on \"Didy,\" itself a misspelling of Diddy.",
+      "why_trending": "First seen on MemeStand December 25, 2026 . Peak rank: #3 today ( Dec 25, 2026 ).",
       "stage": "New",
-      "first_seen": "December 24, 2026",
-      "momentum_score": 66.3,
+      "first_seen": "December 25, 2026",
+      "momentum_score": 50.4,
       "image": "",
       "source": "MemeStand",
-      "week_rank": 7
+      "today_rank": 3
     },
     {
       "slug": "evil-gotham-chess-bot",
@@ -233,6 +264,36 @@
       "image": "",
       "source": "MemeStand",
       "week_rank": 3
+    },
+    {
+      "slug": "lalala-pipipi",
+      "title": "'Lalala Pipipi' Animation Meme: Characters Swing From Angry to Sad to Happy in Fresh Artist Copies",
+      "period": "This week",
+      "rank": 7,
+      "platform": "TikTok",
+      "creator": "reqdeca",
+      "original_url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
+      "explainer_url": "https://memestand.com/meme/lalala-pipipi/",
+      "related_sources": [
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
+          "label": "TikTok"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
+        }
+      ],
+      "summary": "A short animation meme in which a character, seen from above and often standing on a green lawn, looks up at the camera and swings through three moods: an angry little outburst, a sad or pleading look, then a big happy grin, while a sped-up voice sings the nonsense syllables \"lalala pipipi.\" Artists redraw the same mood cycle with their own characters, chibi",
+      "why_trending": "First seen on MemeStand December 24, 2026 . Peak rank: #1 today ( Dec 24, 2026 ); #7 this week ( Dec 24, 2026 ); #6 this month ( Dec 24, 2026 ).",
+      "stage": "Peaking",
+      "first_seen": "December 24, 2026",
+      "momentum_score": 66.3,
+      "image": "",
+      "source": "MemeStand",
+      "week_rank": 7
     },
     {
       "slug": "jimmy-neutron-wassup-dance",
@@ -292,19 +353,19 @@
   ],
   "new_rising": [
     {
-      "slug": "lalala-pipipi",
-      "title": "'Lalala Pipipi' Animation Meme: Characters Swing From Angry to Sad to Happy in Fresh Artist Copies",
-      "period": "This week",
-      "rank": 7,
-      "platform": "TikTok",
-      "creator": "reqdeca",
-      "original_url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
-      "explainer_url": "https://memestand.com/meme/lalala-pipipi/",
+      "slug": "didi-camel",
+      "title": "Didi Camel (Skull Camel): Surreal Instagram Camel Edit Spreads in New X Remixes",
+      "period": "Today",
+      "rank": 3,
+      "platform": "Instagram",
+      "creator": "music.4dayz",
+      "original_url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
+      "explainer_url": "https://memestand.com/meme/didi-camel/",
       "related_sources": [
         {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
-          "label": "TikTok"
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
+          "label": "@music.4dayz"
         },
         {
           "platform": "TikTok",
@@ -312,17 +373,17 @@
           "label": "TikTok"
         }
       ],
-      "summary": "A short animation meme in which a character, seen from above and often standing on a green lawn, looks up at the camera and swings through three moods: an angry little outburst, a sad or pleading look, then a big happy grin, while a sped-up voice sings the nonsense syllables \"lalala pipipi.\" Artists redraw the same mood cycle with their own characters, chibi",
-      "why_trending": "First seen on MemeStand December 24, 2026 . Peak rank: #1 today ( Dec 24, 2026 ); #7 this week ( Dec 24, 2026 ); #6 this month ( Dec 24, 2026 ).",
+      "summary": "A surreal emoji meme built around a gray, one-humped camel with a skull for a head. People paste the emoji, redraw it, or drop it into existing image macros, often joking about \"didi camel\" or \"4 didi camels.\" The name is a deliberate misspelling play on \"Didy,\" itself a misspelling of Diddy.",
+      "why_trending": "First seen on MemeStand December 25, 2026 . Peak rank: #3 today ( Dec 25, 2026 ).",
       "stage": "New",
-      "first_seen": "December 24, 2026",
-      "momentum_score": 66.3,
+      "first_seen": "December 25, 2026",
+      "momentum_score": 50.4,
       "image": "",
       "source": "MemeStand",
-      "week_rank": 7
+      "today_rank": 3
     }
   ],
-  "record_count": 3,
+  "record_count": 4,
   "method": "Headlines, ranks, status labels and short descriptions are sourced from MemeStand's public editorial reports, which link to checked original posts and explainers. Only items whose credited primary platform is TikTok, Instagram or YouTube are included. MemeStand is an independent cross-platform source, not a complete feed from any social platform.",
   "disclaimer": "Meme Radar is re-publishing only short, attributed excerpts with links to MemeStand and the credited original post. Rankings and stages are MemeStand's editorial signals, not ChatGPT's own platform-wide measurements. Coverage is limited to the items that its editors publish."
 }
