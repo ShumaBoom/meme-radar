@@ -1,62 +1,31 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-26T03:03:19.354285+00:00",
+  "updated_at": "2026-12-26T10:02:32.758506+00:00",
   "source_name": "MemeStand public editorial rankings",
   "sources": [
     {
       "name": "MemeStand today report",
       "status": "ok",
       "url": "https://memestand.com/top-memes-today/",
-      "updated_label": "FRI DEC 25, 2026 6:12 PM PT",
+      "updated_label": "SAT DEC 26, 2026 1:13 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand week report",
       "status": "ok",
       "url": "https://memestand.com/trending-memes-this-week/",
-      "updated_label": "FRI DEC 25, 2026 6:12 PM PT",
+      "updated_label": "SAT DEC 26, 2026 1:13 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand index report",
       "status": "ok",
       "url": "https://memestand.com/meme-index/",
-      "updated_label": "FRI DEC 25, 2026 6:12 PM PT",
+      "updated_label": "SAT DEC 26, 2026 1:13 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     }
   ],
-  "today": [
-    {
-      "slug": "didi-camel",
-      "title": "Didi Camel (Skull Camel): Surreal Instagram Camel Edit Spreads in New X Remixes",
-      "period": "Today",
-      "rank": 3,
-      "platform": "Instagram",
-      "creator": "music.4dayz",
-      "original_url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
-      "explainer_url": "https://memestand.com/meme/didi-camel/",
-      "related_sources": [
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
-          "label": "@music.4dayz"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "A surreal emoji meme built around a gray, one-humped camel with a skull for a head. People paste the emoji, redraw it, or drop it into existing image macros, often joking about \"didi camel\" or \"4 didi camels.\" The name is a deliberate misspelling play on \"Didy,\" itself a misspelling of Diddy.",
-      "why_trending": "First seen on MemeStand December 25, 2026 . Peak rank: #3 today ( Dec 25, 2026 ).",
-      "stage": "New",
-      "first_seen": "December 25, 2026",
-      "momentum_score": 50.4,
-      "image": "",
-      "source": "MemeStand",
-      "today_rank": 3
-    }
-  ],
+  "today": [],
   "week": [
     {
       "slug": "evil-gotham-chess-bot",
@@ -191,36 +160,6 @@
   ],
   "memes": [
     {
-      "slug": "didi-camel",
-      "title": "Didi Camel (Skull Camel): Surreal Instagram Camel Edit Spreads in New X Remixes",
-      "period": "Today",
-      "rank": 3,
-      "platform": "Instagram",
-      "creator": "music.4dayz",
-      "original_url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
-      "explainer_url": "https://memestand.com/meme/didi-camel/",
-      "related_sources": [
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
-          "label": "@music.4dayz"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "A surreal emoji meme built around a gray, one-humped camel with a skull for a head. People paste the emoji, redraw it, or drop it into existing image macros, often joking about \"didi camel\" or \"4 didi camels.\" The name is a deliberate misspelling play on \"Didy,\" itself a misspelling of Diddy.",
-      "why_trending": "First seen on MemeStand December 25, 2026 . Peak rank: #3 today ( Dec 25, 2026 ).",
-      "stage": "New",
-      "first_seen": "December 25, 2026",
-      "momentum_score": 50.4,
-      "image": "",
-      "source": "MemeStand",
-      "today_rank": 3
-    },
-    {
       "slug": "evil-gotham-chess-bot",
       "title": "Evil Gotham Chess: Friendly Chess.com Bot Turns Dark Mid-game",
       "period": "This week",
@@ -351,39 +290,8 @@
       "week_rank": 8
     }
   ],
-  "new_rising": [
-    {
-      "slug": "didi-camel",
-      "title": "Didi Camel (Skull Camel): Surreal Instagram Camel Edit Spreads in New X Remixes",
-      "period": "Today",
-      "rank": 3,
-      "platform": "Instagram",
-      "creator": "music.4dayz",
-      "original_url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
-      "explainer_url": "https://memestand.com/meme/didi-camel/",
-      "related_sources": [
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
-          "label": "@music.4dayz"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "A surreal emoji meme built around a gray, one-humped camel with a skull for a head. People paste the emoji, redraw it, or drop it into existing image macros, often joking about \"didi camel\" or \"4 didi camels.\" The name is a deliberate misspelling play on \"Didy,\" itself a misspelling of Diddy.",
-      "why_trending": "First seen on MemeStand December 25, 2026 . Peak rank: #3 today ( Dec 25, 2026 ).",
-      "stage": "New",
-      "first_seen": "December 25, 2026",
-      "momentum_score": 50.4,
-      "image": "",
-      "source": "MemeStand",
-      "today_rank": 3
-    }
-  ],
-  "record_count": 4,
+  "new_rising": [],
+  "record_count": 3,
   "method": "Headlines, ranks, status labels and short descriptions are sourced from MemeStand's public editorial reports, which link to checked original posts and explainers. Only items whose credited primary platform is TikTok, Instagram or YouTube are included. MemeStand is an independent cross-platform source, not a complete feed from any social platform.",
   "disclaimer": "Meme Radar is re-publishing only short, attributed excerpts with links to MemeStand and the credited original post. Rankings and stages are MemeStand's editorial signals, not ChatGPT's own platform-wide measurements. Coverage is limited to the items that its editors publish."
 }
