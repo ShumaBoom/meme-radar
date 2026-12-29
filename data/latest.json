@@ -1,27 +1,27 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-29T09:39:12.684096+00:00",
+  "updated_at": "2026-12-29T18:03:33.903535+00:00",
   "source_name": "MemeStand public editorial rankings",
   "sources": [
     {
       "name": "MemeStand today report",
       "status": "ok",
       "url": "https://memestand.com/top-memes-today/",
-      "updated_label": "TUE DEC 29, 2026 1:17 AM PT",
+      "updated_label": "TUE DEC 29, 2026 9:14 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand week report",
       "status": "ok",
       "url": "https://memestand.com/trending-memes-this-week/",
-      "updated_label": "TUE DEC 29, 2026 1:17 AM PT",
+      "updated_label": "TUE DEC 29, 2026 9:14 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand index report",
       "status": "ok",
       "url": "https://memestand.com/meme-index/",
-      "updated_label": "TUE DEC 29, 2026 1:17 AM PT",
+      "updated_label": "TUE DEC 29, 2026 9:14 AM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     }
   ],
@@ -30,7 +30,7 @@
       "slug": "didi-camel",
       "title": "Didi Camel (Skull Camel): Surreal Instagram Camel Edit Spreads in New X Remixes",
       "period": "Today",
-      "rank": 6,
+      "rank": 7,
       "platform": "Instagram",
       "creator": "music.4dayz",
       "original_url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
@@ -54,7 +54,7 @@
       "momentum_score": 50.5,
       "image": "",
       "source": "MemeStand",
-      "today_rank": 6
+      "today_rank": 7
     }
   ],
   "week": [
@@ -104,40 +104,10 @@
       "week_rank": 3
     },
     {
-      "slug": "lalala-pipipi",
-      "title": "'Lalala Pipipi' Animation Meme: Characters Swing From Angry to Sad to Happy in Fresh Artist Copies",
-      "period": "This week",
-      "rank": 7,
-      "platform": "TikTok",
-      "creator": "reqdeca",
-      "original_url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
-      "explainer_url": "https://memestand.com/meme/lalala-pipipi/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
-          "label": "TikTok"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "A short animation meme in which a character, seen from above and often standing on a green lawn, looks up at the camera and swings through three moods: an angry little outburst, a sad or pleading look, then a big happy grin, while a sped-up voice sings the nonsense syllables \"lalala pipipi.\" Artists redraw the same mood cycle with their own characters, chibi",
-      "why_trending": "First seen on MemeStand December 24, 2026 . Peak rank: #1 today ( Dec 24, 2026 ); #7 this week ( Dec 24, 2026 ); #6 this month ( Dec 24, 2026 ).",
-      "stage": "Rising",
-      "first_seen": "December 24, 2026",
-      "momentum_score": 66.8,
-      "image": "",
-      "source": "MemeStand",
-      "week_rank": 7
-    },
-    {
       "slug": "jimmy-neutron-wassup-dance",
       "title": "Jimmy Neutron 'Wassup' AI Dance Takes Over TikTok",
       "period": "This week",
-      "rank": 8,
+      "rank": 10,
       "platform": "TikTok",
       "creator": "reqdeca",
       "original_url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
@@ -147,6 +117,11 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
           "label": "@reqdeca"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
         },
         {
           "platform": "TikTok",
@@ -172,21 +147,16 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@jkim.6/video/7719984316326890782",
           "label": "@jkim.6 on TikTok (real group recreation, Dec 16, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
         }
       ],
       "summary": "An AI-generated video shows the cast of Jimmy Neutron: Boy Genius (Jimmy, Carl, Sheen, Cindy, Libby, Jimmy's parents and more) taking turns doing a bouncy dance in a backyard to a remix of Drake and Jhené Aiko's \"From Time\" that loops \"Wassup, been a minute, wassup.\" People reuse it in three main ways: as a reaction clip with captions about being excited (\"m",
       "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #3 today ( Dec 18, 2026 ); #6 this week ( Dec 18, 2026 ); #5 this month ( Dec 18, 2026 ).",
-      "stage": "Peaking",
+      "stage": "Rising",
       "first_seen": "December 18, 2026",
-      "momentum_score": 64.8,
+      "momentum_score": 66.3,
       "image": "",
       "source": "MemeStand",
-      "week_rank": 8
+      "week_rank": 10
     }
   ],
   "memes": [
@@ -194,7 +164,7 @@
       "slug": "didi-camel",
       "title": "Didi Camel (Skull Camel): Surreal Instagram Camel Edit Spreads in New X Remixes",
       "period": "Today",
-      "rank": 6,
+      "rank": 7,
       "platform": "Instagram",
       "creator": "music.4dayz",
       "original_url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
@@ -218,37 +188,62 @@
       "momentum_score": 50.5,
       "image": "",
       "source": "MemeStand",
-      "today_rank": 6
+      "today_rank": 7
     },
     {
-      "slug": "lalala-pipipi",
-      "title": "'Lalala Pipipi' Animation Meme: Characters Swing From Angry to Sad to Happy in Fresh Artist Copies",
+      "slug": "jimmy-neutron-wassup-dance",
+      "title": "Jimmy Neutron 'Wassup' AI Dance Takes Over TikTok",
       "period": "This week",
-      "rank": 7,
+      "rank": 10,
       "platform": "TikTok",
       "creator": "reqdeca",
-      "original_url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
-      "explainer_url": "https://memestand.com/meme/lalala-pipipi/",
+      "original_url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
+      "explainer_url": "https://memestand.com/meme/jimmy-neutron-wassup-dance/",
       "related_sources": [
         {
           "platform": "TikTok",
-          "url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
-          "label": "TikTok"
+          "url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
+          "label": "@reqdeca"
         },
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@memestandhq",
           "label": "TikTok"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@tay4dawinn_/video/7699852567811083550",
+          "label": "@tay4dawinn_ on TikTok (the real group dance the moves come from, Oct 23, 2026)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@real5starrjxrdan/video/7717847150624771342",
+          "label": "@real5starrjxrdan on TikTok (Christmas countdown caption, Dec 10, 2026)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@5ivstar2/video/7718196973836242189",
+          "label": "@5ivstar2 on TikTok (dance-circle caption, Dec 11, 2026)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@mrtakeyomama3/video/7718801511572098334",
+          "label": "@mrtakeyomama3 on TikTok (version with other cartoon characters, Dec 13, 2026)"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@jkim.6/video/7719984316326890782",
+          "label": "@jkim.6 on TikTok (real group recreation, Dec 16, 2026)"
         }
       ],
-      "summary": "A short animation meme in which a character, seen from above and often standing on a green lawn, looks up at the camera and swings through three moods: an angry little outburst, a sad or pleading look, then a big happy grin, while a sped-up voice sings the nonsense syllables \"lalala pipipi.\" Artists redraw the same mood cycle with their own characters, chibi",
-      "why_trending": "First seen on MemeStand December 24, 2026 . Peak rank: #1 today ( Dec 24, 2026 ); #7 this week ( Dec 24, 2026 ); #6 this month ( Dec 24, 2026 ).",
+      "summary": "An AI-generated video shows the cast of Jimmy Neutron: Boy Genius (Jimmy, Carl, Sheen, Cindy, Libby, Jimmy's parents and more) taking turns doing a bouncy dance in a backyard to a remix of Drake and Jhené Aiko's \"From Time\" that loops \"Wassup, been a minute, wassup.\" People reuse it in three main ways: as a reaction clip with captions about being excited (\"m",
+      "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #3 today ( Dec 18, 2026 ); #6 this week ( Dec 18, 2026 ); #5 this month ( Dec 18, 2026 ).",
       "stage": "Rising",
-      "first_seen": "December 24, 2026",
-      "momentum_score": 66.8,
+      "first_seen": "December 18, 2026",
+      "momentum_score": 66.3,
       "image": "",
       "source": "MemeStand",
-      "week_rank": 7
+      "week_rank": 10
     },
     {
       "slug": "evil-gotham-chess-bot",
@@ -294,12 +289,44 @@
       "image": "",
       "source": "MemeStand",
       "week_rank": 3
+    }
+  ],
+  "new_rising": [
+    {
+      "slug": "didi-camel",
+      "title": "Didi Camel (Skull Camel): Surreal Instagram Camel Edit Spreads in New X Remixes",
+      "period": "Today",
+      "rank": 7,
+      "platform": "Instagram",
+      "creator": "music.4dayz",
+      "original_url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
+      "explainer_url": "https://memestand.com/meme/didi-camel/",
+      "related_sources": [
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
+          "label": "@music.4dayz"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
+        }
+      ],
+      "summary": "A surreal emoji meme built around a gray, one-humped camel with a skull for a head. People paste the emoji, redraw it, or drop it into existing image macros, often joking about \"didi camel\" or \"4 didi camels.\" The name is a deliberate misspelling play on \"Didy,\" itself a misspelling of Diddy.",
+      "why_trending": "First seen on MemeStand December 25, 2026 . Peak rank: #2 today ( Dec 27, 2026 ).",
+      "stage": "Rising",
+      "first_seen": "December 25, 2026",
+      "momentum_score": 50.5,
+      "image": "",
+      "source": "MemeStand",
+      "today_rank": 7
     },
     {
       "slug": "jimmy-neutron-wassup-dance",
       "title": "Jimmy Neutron 'Wassup' AI Dance Takes Over TikTok",
       "period": "This week",
-      "rank": 8,
+      "rank": 10,
       "platform": "TikTok",
       "creator": "reqdeca",
       "original_url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
@@ -309,6 +336,11 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@reqdeca/video/7716660115021106462",
           "label": "@reqdeca"
+        },
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@memestandhq",
+          "label": "TikTok"
         },
         {
           "platform": "TikTok",
@@ -334,86 +366,19 @@
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@jkim.6/video/7719984316326890782",
           "label": "@jkim.6 on TikTok (real group recreation, Dec 16, 2026)"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
         }
       ],
       "summary": "An AI-generated video shows the cast of Jimmy Neutron: Boy Genius (Jimmy, Carl, Sheen, Cindy, Libby, Jimmy's parents and more) taking turns doing a bouncy dance in a backyard to a remix of Drake and Jhené Aiko's \"From Time\" that loops \"Wassup, been a minute, wassup.\" People reuse it in three main ways: as a reaction clip with captions about being excited (\"m",
       "why_trending": "First seen on MemeStand December 18, 2026 . Peak rank: #3 today ( Dec 18, 2026 ); #6 this week ( Dec 18, 2026 ); #5 this month ( Dec 18, 2026 ).",
-      "stage": "Peaking",
+      "stage": "Rising",
       "first_seen": "December 18, 2026",
-      "momentum_score": 64.8,
+      "momentum_score": 66.3,
       "image": "",
       "source": "MemeStand",
-      "week_rank": 8
+      "week_rank": 10
     }
   ],
-  "new_rising": [
-    {
-      "slug": "didi-camel",
-      "title": "Didi Camel (Skull Camel): Surreal Instagram Camel Edit Spreads in New X Remixes",
-      "period": "Today",
-      "rank": 6,
-      "platform": "Instagram",
-      "creator": "music.4dayz",
-      "original_url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
-      "explainer_url": "https://memestand.com/meme/didi-camel/",
-      "related_sources": [
-        {
-          "platform": "Instagram",
-          "url": "https://www.instagram.com/music.4dayz/p/DfRxyUMNWyh/",
-          "label": "@music.4dayz"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "A surreal emoji meme built around a gray, one-humped camel with a skull for a head. People paste the emoji, redraw it, or drop it into existing image macros, often joking about \"didi camel\" or \"4 didi camels.\" The name is a deliberate misspelling play on \"Didy,\" itself a misspelling of Diddy.",
-      "why_trending": "First seen on MemeStand December 25, 2026 . Peak rank: #2 today ( Dec 27, 2026 ).",
-      "stage": "Rising",
-      "first_seen": "December 25, 2026",
-      "momentum_score": 50.5,
-      "image": "",
-      "source": "MemeStand",
-      "today_rank": 6
-    },
-    {
-      "slug": "lalala-pipipi",
-      "title": "'Lalala Pipipi' Animation Meme: Characters Swing From Angry to Sad to Happy in Fresh Artist Copies",
-      "period": "This week",
-      "rank": 7,
-      "platform": "TikTok",
-      "creator": "reqdeca",
-      "original_url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
-      "explainer_url": "https://memestand.com/meme/lalala-pipipi/",
-      "related_sources": [
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@zevy_17.09/video/7715658305112182023",
-          "label": "TikTok"
-        },
-        {
-          "platform": "TikTok",
-          "url": "https://www.tiktok.com/@memestandhq",
-          "label": "TikTok"
-        }
-      ],
-      "summary": "A short animation meme in which a character, seen from above and often standing on a green lawn, looks up at the camera and swings through three moods: an angry little outburst, a sad or pleading look, then a big happy grin, while a sped-up voice sings the nonsense syllables \"lalala pipipi.\" Artists redraw the same mood cycle with their own characters, chibi",
-      "why_trending": "First seen on MemeStand December 24, 2026 . Peak rank: #1 today ( Dec 24, 2026 ); #7 this week ( Dec 24, 2026 ); #6 this month ( Dec 24, 2026 ).",
-      "stage": "Rising",
-      "first_seen": "December 24, 2026",
-      "momentum_score": 66.8,
-      "image": "",
-      "source": "MemeStand",
-      "week_rank": 7
-    }
-  ],
-  "record_count": 4,
+  "record_count": 3,
   "method": "Headlines, ranks, status labels and short descriptions are sourced from MemeStand's public editorial reports, which link to checked original posts and explainers. Only items whose credited primary platform is TikTok, Instagram or YouTube are included. MemeStand is an independent cross-platform source, not a complete feed from any social platform.",
   "disclaimer": "Meme Radar is re-publishing only short, attributed excerpts with links to MemeStand and the credited original post. Rankings and stages are MemeStand's editorial signals, not ChatGPT's own platform-wide measurements. Coverage is limited to the items that its editors publish."
 }
