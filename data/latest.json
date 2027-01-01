@@ -1,27 +1,27 @@
 {
   "schema_version": 5,
-  "updated_at": "2027-01-01T17:27:30.977849+00:00",
+  "updated_at": "2027-01-01T23:40:27.645028+00:00",
   "source_name": "MemeStand public editorial rankings",
   "sources": [
     {
       "name": "MemeStand today report",
       "status": "ok",
       "url": "https://memestand.com/top-memes-today/",
-      "updated_label": "FRI JAN 1, 2027 9:20 AM PT",
+      "updated_label": "FRI JAN 1, 2027 3:17 PM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand week report",
       "status": "ok",
       "url": "https://memestand.com/trending-memes-this-week/",
-      "updated_label": "FRI JAN 1, 2027 9:20 AM PT",
+      "updated_label": "FRI JAN 1, 2027 3:17 PM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     },
     {
       "name": "MemeStand index report",
       "status": "ok",
       "url": "https://memestand.com/meme-index/",
-      "updated_label": "FRI JAN 1, 2027 9:20 AM PT",
+      "updated_label": "FRI JAN 1, 2027 3:17 PM PT",
       "note": "Public editorial meme rankings; short-form entries filtered to TikTok, Instagram, and YouTube."
     }
   ],
@@ -29,7 +29,7 @@
   "week": [
     {
       "slug": "evil-gotham-chess-bot",
-      "title": "EVIL GOTHAM CHESS: FRIENDLY CHESS.COM BOT TURNS DARK MID-GAME",
+      "title": "Evil Gotham Chess: Friendly Chess.com Bot Turns Dark Mid-game",
       "period": "This week",
       "rank": 3,
       "platform": "TikTok",
@@ -76,7 +76,7 @@
   "memes": [
     {
       "slug": "evil-gotham-chess-bot",
-      "title": "EVIL GOTHAM CHESS: FRIENDLY CHESS.COM BOT TURNS DARK MID-GAME",
+      "title": "Evil Gotham Chess: Friendly Chess.com Bot Turns Dark Mid-game",
       "period": "This week",
       "rank": 3,
       "platform": "TikTok",
